@@ -2,11 +2,21 @@
   {
     "name": "本地 AI 文本助手",
     "description": "在电脑上提取长文要点，把零散笔记整理成提纲。",
-    "status": "内测中"
+    "status": "内测中",
+    "en": {
+      "name": "Local AI Writing Assistant",
+      "description": "Extract key points from long documents and turn scattered notes into outlines on your computer."
+    },
+    "url": null
   },
   {
     "name": "桌面文件整理工具",
     "description": "按规则批量重命名文件，先预览改动，再确认执行。",
-    "status": "即将发布"
+    "status": "即将发布",
+    "en": {
+      "name": "Desktop File Organizer",
+      "description": "Rename files in batches using rules and preview changes before applying them."
+    },
+    "url": null
   }
 ]

@@ -7,25 +7,37 @@
   <link rel="stylesheet" href="/site.css">
   <title>产品 — ZeroMax</title>
   <meta name="description" content="从本地 AI 到桌面工具，每款软件专注于一项日常任务。">
+  <link rel="stylesheet" href="/language.css">
+  <script type="module" src="/language.js"></script>
 </head>
 <body>
-  <main class="page">
+  <header>
     <a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="">ZeroMax</a>
-    <h1>产品</h1>
-    <p class="intro">从本地 AI 到桌面工具，每款软件专注于一项日常任务。</p>
+    <button hidden type="button" id="language">中 / EN</button>
+  </header>
+  <main class="page">
+    <h1 data-en="Products">产品</h1>
+    <p class="intro" data-en="From local AI to desktop utilities, each app focuses on one everyday task.">从本地 AI 到桌面工具，每款软件专注于一项日常任务。</p>
     <div class="cards" id="products"></div>
     <noscript>请启用 JavaScript 查看产品列表，或通过下方邮箱咨询。</noscript>
-    <p>有具体需求？欢迎写信至 <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>。</p>
+    <p><span data-en="Have a project in mind? Email ">有具体需求？欢迎写信至 </span><a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a><span data-en=".">。</span></p>
     <script type="module" src="/products.js"></script>
   </main>
   <footer>
-    <nav aria-label="页脚导航">
-      <a href="/products">产品</a>
-      <a href="/privacy">隐私政策</a>
-      <a href="/terms">服务条款</a>
-      <a href="mailto:hi@zeromax.cn">联系我们</a>
-    </nav>
-    &copy; 2026 ZeroMax. All rights reserved.
+    <span>© 2026 ZeroMax</span>
+    <div class="links">
+      <a href="/products" data-en="Products">产品</a>
+      <a href="/privacy" data-en="Privacy">隐私政策</a>
+      <a href="/terms" data-en="Terms">服务条款</a>
+      <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
+      <a href="https://github.com/zeromax-cn" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
+    </div>
+    <!-- 填写真实编号并取消注释，公安备案链接中的 code 也需替换。
+    <div class="records">
+      <a href="https://beian.miit.gov.cn/">省简称ICP备XXXXXXXX号-X</a>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=XXXXXXXXXXXXXX">省简称公网安备XXXXXXXXXXXXXX号</a>
+    </div>
+    -->
   </footer>
 </body>
 </html>

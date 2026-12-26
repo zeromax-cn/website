@@ -6,13 +6,34 @@
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/site.css">
   <title>404 · 页面未找到 — ZeroMax</title>
+  <link rel="stylesheet" href="/language.css">
+  <script type="module" src="/language.js"></script>
 </head>
 <body>
+  <header>
+    <a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="">ZeroMax</a>
+    <button hidden type="button" id="language">中 / EN</button>
+  </header>
   <main class="center">
-    <img class="logo" src="/favicon.svg" alt="">
     <h1>404</h1>
-    <p class="tagline">找不到这个页面，链接可能已失效。</p>
-    <a class="btn primary" href="/">返回首页</a>
+    <p class="tagline" data-en="This page may have moved or the link may have expired.">找不到这个页面，链接可能已失效。</p>
+    <a class="btn primary" href="/" data-en="Back home">返回首页</a>
   </main>
+  <footer>
+    <span>© 2026 ZeroMax</span>
+    <div class="links">
+      <a href="/products" data-en="Products">产品</a>
+      <a href="/privacy" data-en="Privacy">隐私政策</a>
+      <a href="/terms" data-en="Terms">服务条款</a>
+      <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
+      <a href="https://github.com/zeromax-cn" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
+    </div>
+    <!-- 填写真实编号并取消注释，公安备案链接中的 code 也需替换。
+    <div class="records">
+      <a href="https://beian.miit.gov.cn/">省简称ICP备XXXXXXXX号-X</a>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=XXXXXXXXXXXXXX">省简称公网安备XXXXXXXXXXXXXX号</a>
+    </div>
+    -->
+  </footer>
 </body>
 </html>

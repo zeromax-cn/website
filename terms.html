@@ -7,33 +7,45 @@
   <link rel="stylesheet" href="/site.css">
   <title>服务条款 — ZeroMax</title>
   <meta name="description" content="本条款适用于 ZeroMax 官网及引用本条款的 AI 工具和桌面软件。使用前请阅读对应产品的许可说明与隐私政策。">
+  <link rel="stylesheet" href="/language.css">
+  <script type="module" src="/language.js"></script>
 </head>
 <body>
-  <main class="page">
+  <header>
     <a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="">ZeroMax</a>
-    <h1>服务条款</h1>
-    <p class="intro">本条款适用于 ZeroMax 官网及引用本条款的 AI 工具和桌面软件。使用前请阅读对应产品的许可说明与隐私政策。</p>
-    <h2>许可与使用边界</h2>
-    <p>在遵守本条款及相应产品许可的前提下，你可以安装和使用软件。软件及相关标识的权利归 ZeroMax 或相应权利人所有。未经许可，请勿转售、分发软件或绕过授权限制，法律另有规定的除外。</p>
-    <h2>你的内容与本地数据</h2>
-    <p>你保留对所提交内容享有的权利，并应确保有权处理这些内容。我们遵循本地优先、最少收集原则，具体处理方式见<a href="/privacy">隐私政策</a>。请定期备份本地文件，尤其是在批量修改或升级前。</p>
-    <h2>AI 输出与第三方服务</h2>
-    <p>模型生成的内容可能不准确或不完整。请在采用前核实事实与使用权限，涉及医疗、法律或财务决策时请咨询专业人士。连接第三方服务时，还需遵守其使用条款及计费规则。</p>
-    <h2>内测与付费</h2>
-    <p>内测版本可能出现故障或变更功能，请使用文件副本试用。即将发布的产品没有承诺上线日期。如提供付费功能，价格、授权期限、续费及退款条件将在购买前说明。</p>
-    <h2>服务调整与责任</h2>
-    <p>为维护安全或修复故障，我们可能更新或暂停部分功能，并尽可能提前告知重大调整。本条款不限制你依法享有的消费者权益，也不免除我们依法应承担的责任。</p>
-    <h2>更新与联系</h2>
-    <p>条款更新会在本页公布，重大变更将通过官网或相关应用提示。如有许可、订单或服务问题，请发送邮件至 <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>。</p>
+    <button hidden type="button" id="language">中 / EN</button>
+  </header>
+  <main class="page">
+    <h1 data-en="Terms of service">服务条款</h1>
+    <p class="intro" data-en="These terms cover the ZeroMax website and the AI tools and desktop apps that reference them. Read the relevant license and privacy policy before use.">本条款适用于 ZeroMax 官网及引用本条款的 AI 工具和桌面软件。使用前请阅读对应产品的许可说明与隐私政策。</p>
+    <h2 data-en="License and permitted use">许可与使用边界</h2>
+    <p data-en="You may install and use the software under these terms and the applicable license. ZeroMax or the respective owners retain rights to the software and branding. Unless permitted by law, do not resell, redistribute or bypass licensing restrictions without permission.">在遵守本条款及相应产品许可的前提下，你可以安装和使用软件。软件及相关标识的权利归 ZeroMax 或相应权利人所有。未经许可，请勿转售、分发软件或绕过授权限制，法律另有规定的除外。</p>
+    <h2 data-en="Your content and local data">你的内容与本地数据</h2>
+    <p><span data-en="You retain your rights to your content and must have permission to process it. We prioritize local processing and minimize collection, as explained in our ">你保留对所提交内容享有的权利，并应确保有权处理这些内容。我们遵循本地优先、最少收集原则，具体处理方式见</span><a href="/privacy"><span data-en="Privacy policy">隐私政策</span></a><span data-en=". Back up local files regularly, especially before bulk edits or upgrades.">。请定期备份本地文件，尤其是在批量修改或升级前。</span></p>
+    <h2 data-en="AI output and third parties">AI 输出与第三方服务</h2>
+    <p data-en="AI output can be inaccurate or incomplete. Verify facts and usage rights before relying on it. Consult qualified professionals for medical, legal or financial decisions. Third-party services have their own terms and billing rules.">模型生成的内容可能不准确或不完整。请在采用前核实事实与使用权限，涉及医疗、法律或财务决策时请咨询专业人士。连接第三方服务时，还需遵守其使用条款及计费规则。</p>
+    <h2 data-en="Beta access and payments">内测与付费</h2>
+    <p data-en="Beta features may change or fail. Test with copies of your files. Upcoming releases have no guaranteed launch date. For paid features, we disclose prices, license duration, renewal and refund terms before purchase.">内测版本可能出现故障或变更功能，请使用文件副本试用。即将发布的产品没有承诺上线日期。如提供付费功能，价格、授权期限、续费及退款条件将在购买前说明。</p>
+    <h2 data-en="Service changes and liability">服务调整与责任</h2>
+    <p data-en="We may update or suspend features for security or repairs and will give advance notice of significant changes where possible. These terms preserve your statutory consumer rights and our obligations under applicable law.">为维护安全或修复故障，我们可能更新或暂停部分功能，并尽可能提前告知重大调整。本条款不限制你依法享有的消费者权益，也不免除我们依法应承担的责任。</p>
+    <h2 data-en="Updates and contact">更新与联系</h2>
+    <p><span data-en="We publish updates here and flag material changes on the site or in the relevant app. For licensing, order or service questions, email ">条款更新会在本页公布，重大变更将通过官网或相关应用提示。如有许可、订单或服务问题，请发送邮件至 </span><a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a><span data-en=".">。</span></p>
   </main>
   <footer>
-    <nav aria-label="页脚导航">
-      <a href="/products">产品</a>
-      <a href="/privacy">隐私政策</a>
-      <a href="/terms">服务条款</a>
-      <a href="mailto:hi@zeromax.cn">联系我们</a>
-    </nav>
-    &copy; 2026 ZeroMax. All rights reserved.
+    <span>© 2026 ZeroMax</span>
+    <div class="links">
+      <a href="/products" data-en="Products">产品</a>
+      <a href="/privacy" data-en="Privacy">隐私政策</a>
+      <a href="/terms" data-en="Terms">服务条款</a>
+      <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
+      <a href="https://github.com/zeromax-cn" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
+    </div>
+    <!-- 填写真实编号并取消注释，公安备案链接中的 code 也需替换。
+    <div class="records">
+      <a href="https://beian.miit.gov.cn/">省简称ICP备XXXXXXXX号-X</a>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=XXXXXXXXXXXXXX">省简称公网安备XXXXXXXXXXXXXX号</a>
+    </div>
+    -->
   </footer>
 </body>
 </html>

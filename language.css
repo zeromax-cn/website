@@ -1,0 +1,10 @@
+#language {
+  padding: 0 6px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font: 500 13px/1 system-ui, sans-serif;
+  color: var(--muted);
+  cursor: pointer;
+}
+#language:hover, #language strong { color: var(--fg); }

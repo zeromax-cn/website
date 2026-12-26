@@ -1,5 +1,5 @@
 name: Website checks
-on: pull_request
+on: [push, pull_request]
 
 permissions:
   contents: read
@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: node --test
       - name: Validate HTML
         run: npx --yes html-validate@11.30.0 '**/*.html'
       - name: Check mobile viewports and links

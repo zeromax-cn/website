@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <title>ZeroMax — From Zero to Max</title>
   <meta name="description" content="From zero to max. Building local-first AI tools &amp; focused software.">
   <link rel="canonical" href="https://zeromax.cn/">
@@ -29,20 +29,17 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <style>
     :root {
-      --bg: #fafafa;
-      --fg: #151518;
-      --muted: #61616a;
-      --ink: 0, 0, 0;
-      --border: rgba(var(--ink), 0.12);
-      --border-hover: rgba(var(--ink), 0.32);
+      --bg: #050505;
+      --fg: #f5f5f7;
+      --muted: #a4a4ac;
+      --ink: 255, 255, 255;
+      --border: rgba(var(--ink), .12);
+      --border-hover: rgba(var(--ink), .32);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #050505;
-        --fg: #f5f5f7;
-        --muted: #92929b;
-        --ink: 255, 255, 255;
-      }
+    :lang(zh-CN) h1 { line-height: 1.14; letter-spacing: -.045em; }
+    @media (max-width: 540px) {
+      nav a[href="#capabilities"] { display: none; }
+      header { column-gap: 6px; }
     }
     * { box-sizing: border-box; margin: 0; }
     body {
@@ -81,7 +78,7 @@
     .hero p { margin-top: 28px; font-size: clamp(17px, 1.55vw, 21px); color: var(--muted); max-width: 23em; }
     .sculpture { position: absolute; width: 48%; height: 94%; right: 0; top: 3%; }
     h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 500; margin-bottom: 20px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     article { padding: 28px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(135deg,rgba(var(--ink),.06),rgba(var(--ink),.025)); }
     article svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.4; }
     h3 { font-size: 21px; font-weight: 500; letter-spacing: -.035em; margin: 30px 0 8px; }
@@ -151,6 +148,8 @@
     #contact [role="status"]:not(:empty) { margin-bottom: 14px; }
     #contact .trap { position: absolute; left: -10000px; }
   </style>
+  <link rel="stylesheet" href="/language.css">
+  <script type="module" src="/language.js"></script>
 </head>
 <body>
   <header>
@@ -166,20 +165,21 @@
       ZeroMax
     </div>
     <nav>
-      <a href="#capabilities">Capabilities</a>
-      <a id="open-contact" href="mailto:hi@zeromax.cn">Contact <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
+      <a href="#capabilities" data-zh="核心能力">Capabilities</a>
+      <a id="open-contact" href="mailto:hi@zeromax.cn"><span data-zh="联系">Contact</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
+      <button hidden type="button" id="language">中 / EN</button>
     </nav>
   </header>
   <main>
     <div class="hero">
-      <h1>From zero<br>to max.</h1>
-      <p>ZeroMax is a technology studio building local-first AI tools and focused software.</p>
+      <h1><span data-zh="从零开始">From zero</span><br><span data-zh="做到极致">to max.</span></h1>
+      <p data-zh="ZeroMax 是一家独立软件工作室，专注于本地优先的 AI 工具与桌面软件。">ZeroMax is a technology studio building local-first AI tools and focused software.</p>
       <svg class="sculpture" viewBox="-260 -210 520 420" fill="none" stroke="currentColor" aria-hidden="true">
         <g transform="rotate(-32)" id="rings"></g>
       </svg>
     </div>
     <section id="capabilities" aria-labelledby="heading">
-      <h2 id="heading">Capabilities</h2>
+      <h2 id="heading" data-zh="核心能力">Capabilities</h2>
       <!-- 每个 article 是一张独立卡片，复制或删除即可调整数量。 -->
       <div class="cards">
         <article>
@@ -188,23 +188,31 @@
             <rect x="11" y="11" width="10" height="10" rx="1"/>
             <path d="M12 2v4m8-4v4M12 26v4m8-4v4M2 12h4m-4 8h4m20-8h4m-4 8h4"/>
           </svg>
-          <h3>On-device AI</h3>
-          <p>Run AI models on your own hardware while keeping sensitive data on your device.</p>
+          <h3 data-zh="端侧 AI">On-device AI</h3>
+          <p data-zh="在自己的设备上运行 AI 模型，让敏感数据留在本地。">Run AI models on your own hardware while keeping sensitive data on your device.</p>
         </article>
         <article>
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M2 10 16 3l14 7-14 7ZM2 16l14 7 14-7M2 22l14 7 14-7"/>
           </svg>
-          <h3>Local-first apps</h3>
-          <p>Work directly with local files and keep editing even when you’re offline.</p>
+          <h3 data-zh="本地优先应用">Local-first apps</h3>
+          <p data-zh="直接编辑本地文件，即使离线，工作也能继续。">Work directly with local files and keep editing even when you’re offline.</p>
         </article>
         <article>
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <rect x="2" y="5" width="28" height="22" rx="4"/>
             <path d="m8 11 5 5-5 5m8 0h8"/>
           </svg>
-          <h3>Workflow tools</h3>
-          <p>Turn repetitive steps into simple commands and small, purpose-built utilities.</p>
+          <h3 data-zh="工作流工具">Workflow tools</h3>
+          <p data-zh="把重复操作化为一条命令，或一个顺手的小工具。">Turn repetitive steps into simple commands and small, purpose-built utilities.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2 5 6v9q0 9 11 15 11-6 11-15V6Z"/>
+            <path d="m11 15 4 4 7-8"/>
+          </svg>
+          <h3 data-zh="隐私与数据安全">Private &amp; secure</h3>
+          <p data-zh="只收集必要信息。连接在线服务前，由你决定分享哪些内容。">Limit data collection and choose what leaves your device before you connect.</p>
         </article>
       </div>
     </section>
@@ -212,9 +220,9 @@
   <footer>
     <span>© 2026 ZeroMax</span>
     <div class="links">
-      <a href="/products" lang="zh-CN">产品</a>
-      <a href="/privacy" lang="zh-CN">隐私政策</a>
-      <a href="/terms" lang="zh-CN">服务条款</a>
+      <a href="/products" data-en="Products">产品</a>
+      <a href="/privacy" data-en="Privacy">隐私政策</a>
+      <a href="/terms" data-en="Terms">服务条款</a>
       <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
       <a href="https://github.com/zeromax-cn" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
     </div>
@@ -239,16 +247,16 @@
   </script>
   <dialog id="contact" aria-labelledby="contact-title">
     <button type="button" class="close" aria-label="关闭">×</button>
-    <h2 id="contact-title">需求咨询</h2>
+    <h2 id="contact-title" data-en="Project inquiry">需求咨询</h2>
     <form method="post" action="/api/contact">
-      <label>称呼<input type="text" name="name" autocomplete="name" required maxlength="50" autofocus></label>
-      <label>邮箱或微信号<input type="text" name="contact" autocapitalize="none" spellcheck="false" required maxlength="254"></label>
-      <label>需求简述<textarea name="message" required maxlength="2000" rows="4" placeholder="你希望我们帮你解决什么问题？"></textarea></label>
+      <label><span data-en="Name">称呼</span><input type="text" name="name" autocomplete="name" required maxlength="50" autofocus></label>
+      <label><span data-en="Email or WeChat ID">邮箱或微信号</span><input type="text" name="contact" autocapitalize="none" spellcheck="false" required maxlength="254"></label>
+      <label><span data-en="Project details">需求简述</span><textarea name="message" required maxlength="2000" rows="4" placeholder="你希望我们帮你解决什么问题？"></textarea></label>
       <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <p role="status"></p>
-      <button class="send" type="submit">提交需求</button>
+      <button class="send" type="submit" data-en="Send inquiry">提交需求</button>
     </form>
-    <p>也可以直接写信至 <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a></p>
+    <p><span data-en="Or email us at">也可以直接写信至</span> <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a></p>
   </dialog>
   <script type="module" src="/contact.mjs"></script>
 </body>

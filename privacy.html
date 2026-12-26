@@ -7,33 +7,45 @@
   <link rel="stylesheet" href="/site.css">
   <title>隐私政策 — ZeroMax</title>
   <meta name="description" content="ZeroMax 是一家独立软件工作室。我们优先在你的设备上处理数据，只收集提供所选功能所需的最少信息。">
+  <link rel="stylesheet" href="/language.css">
+  <script type="module" src="/language.js"></script>
 </head>
 <body>
-  <main class="page">
+  <header>
     <a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="">ZeroMax</a>
-    <h1>隐私政策</h1>
-    <p class="intro">ZeroMax 是一家独立软件工作室。我们优先在你的设备上处理数据，只收集提供所选功能所需的最少信息。</p>
-    <h2>浏览官网</h2>
-    <p>本网站无需注册，不设置广告追踪器。为传送页面、防范滥用，托管服务商 Cloudflare 可能处理 IP 地址、请求路径、时间和浏览器信息。</p>
-    <h2>使用桌面软件</h2>
-    <p>本地功能在设备上处理你选择的文件和输入。你可以通过应用设置或系统文件管理器管理本地数据。卸载应用前，请先备份需要保留的文件，并检查导出目录和系统备份。</p>
-    <h2>调用在线 AI 服务</h2>
-    <p>如果某项功能需要联网调用模型，我们会在发送前说明服务商、用途和发送范围，由你决定是否继续。提示词和选中的内容可能由服务商按其政策处理和保存。请先移除密钥、个人身份信息和未经授权的内容。</p>
-    <h2>联系与数据保留</h2>
-    <p>提交需求咨询表单时，Cloudflare 使用 IP 地址限制提交频率，并通过 Resend 将你的称呼、邮箱或微信号及需求简述转发至工作室邮箱。点击邮件链接会打开你的邮件应用。发送后，我们会收到你的邮箱地址、正文和附件，仅用于处理请求。请避免附上完整日志或私人文件。问题解决且无需继续跟进后，我们会删除或匿名化相关信息，法律要求留存的除外。</p>
-    <h2>你的选择与权利</h2>
-    <p>如需查阅、更正或删除我们持有的个人信息，或撤回授权，请联系 <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>。我们可能需要核实你的身份。仅保存在你设备上的数据需由你在本地管理。</p>
-    <h2>适用范围与更新</h2>
-    <p>本政策适用于官网和引用本政策的 ZeroMax 产品。具体产品的权限、第三方服务和保存期限见相应产品说明。重大变更会通过官网或相关应用告知。</p>
+    <button hidden type="button" id="language">中 / EN</button>
+  </header>
+  <main class="page">
+    <h1 data-en="Privacy policy">隐私政策</h1>
+    <p class="intro" data-en="ZeroMax is an independent software studio. We process data on your device first and collect only what the features you choose require.">ZeroMax 是一家独立软件工作室。我们优先在你的设备上处理数据，只收集提供所选功能所需的最少信息。</p>
+    <h2 data-en="Visiting this site">浏览官网</h2>
+    <p data-en="No account is required. We use no advertising trackers. Our host, Cloudflare, may process your IP address, request path, timestamp and browser information to deliver pages and prevent abuse. Your browser stores your language choice in local storage until you clear site data.">本网站无需注册，不设置广告追踪器。为传送页面、防范滥用，托管服务商 Cloudflare 可能处理 IP 地址、请求路径、时间和浏览器信息。语言偏好保存在浏览器的本地存储中，清除网站数据即可移除。</p>
+    <h2 data-en="Desktop apps">使用桌面软件</h2>
+    <p data-en="Local features process selected files and input on your device. Manage this data in app settings or your file manager. Before uninstalling, back up files you want to keep and check export folders and system backups.">本地功能在设备上处理你选择的文件和输入。你可以通过应用设置或系统文件管理器管理本地数据。卸载应用前，请先备份需要保留的文件，并检查导出目录和系统备份。</p>
+    <h2 data-en="Online AI services">调用在线 AI 服务</h2>
+    <p data-en="Before sending data to an online model, we explain which provider will receive it, what we will send and why. You decide whether to proceed. The provider may process and retain prompts and selected content under its own policy. Remove secrets, identifying details and unauthorized material first.">如果某项功能需要联网调用模型，我们会在发送前说明服务商、用途和发送范围，由你决定是否继续。提示词和选中的内容可能由服务商按其政策处理和保存。请先移除密钥、个人身份信息和未经授权的内容。</p>
+    <h2 data-en="Contact and retention">联系与数据保留</h2>
+    <p data-en="When you submit an inquiry, Cloudflare uses your IP address to limit requests. Resend forwards your name, email or WeChat ID and project details to our inbox. Email links open your mail app. We use the address, message and attachments you send only to handle your request. Avoid sending full logs or private files. Once follow-up ends, we delete or anonymize the information unless retention is required by law.">提交需求咨询表单时，Cloudflare 使用 IP 地址限制提交频率，并通过 Resend 将你的称呼、邮箱或微信号及需求简述转发至工作室邮箱。点击邮件链接会打开你的邮件应用。发送后，我们会收到你的邮箱地址、正文和附件，仅用于处理请求。请避免附上完整日志或私人文件。问题解决且无需继续跟进后，我们会删除或匿名化相关信息，法律要求留存的除外。</p>
+    <h2 data-en="Your choices">你的选择与权利</h2>
+    <p><span data-en="To access, correct or delete personal information we hold, or to withdraw consent, email ">如需查阅、更正或删除我们持有的个人信息，或撤回授权，请联系 </span><a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a><span data-en=". We may verify your identity. You manage data stored solely on your device.">。我们可能需要核实你的身份。仅保存在你设备上的数据需由你在本地管理。</span></p>
+    <h2 data-en="Scope and updates">适用范围与更新</h2>
+    <p data-en="This policy covers our site and ZeroMax products that reference it. See each product’s documentation for permissions, third-party services and retention periods. We announce material changes on the site or in the relevant app.">本政策适用于官网和引用本政策的 ZeroMax 产品。具体产品的权限、第三方服务和保存期限见相应产品说明。重大变更会通过官网或相关应用告知。</p>
   </main>
   <footer>
-    <nav aria-label="页脚导航">
-      <a href="/products">产品</a>
-      <a href="/privacy">隐私政策</a>
-      <a href="/terms">服务条款</a>
-      <a href="mailto:hi@zeromax.cn">联系我们</a>
-    </nav>
-    &copy; 2026 ZeroMax. All rights reserved.
+    <span>© 2026 ZeroMax</span>
+    <div class="links">
+      <a href="/products" data-en="Products">产品</a>
+      <a href="/privacy" data-en="Privacy">隐私政策</a>
+      <a href="/terms" data-en="Terms">服务条款</a>
+      <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
+      <a href="https://github.com/zeromax-cn" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
+    </div>
+    <!-- 填写真实编号并取消注释，公安备案链接中的 code 也需替换。
+    <div class="records">
+      <a href="https://beian.miit.gov.cn/">省简称ICP备XXXXXXXX号-X</a>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=XXXXXXXXXXXXXX">省简称公网安备XXXXXXXXXXXXXX号</a>
+    </div>
+    -->
   </footer>
 </body>
 </html>
