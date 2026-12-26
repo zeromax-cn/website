@@ -1,6 +1,18 @@
-.github/
-.git/
-.wrangler/
-wrangler.jsonc
-node_modules/
-.gitignore
+# Publish only files used by the website.
+*
+!index.html
+!contact.mjs
+!contact-validation.mjs
+!apple-touch-icon.png
+!favicon.ico
+!favicon.svg
+!robots.txt
+!share.png
+!sitemap.xml
+!privacy.html
+!terms.html
+!products.html
+!products.json
+!products.js
+!site.css
+!404.html
