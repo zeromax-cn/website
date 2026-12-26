@@ -1,32 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>ZeroMax — From Zero to Max</title>
-  <meta name="description" content="From zero to max. Building local-first AI tools &amp; focused software." />
-  <link rel="canonical" href="https://zeromax.cn/" />
+  <meta name="description" content="From zero to max. Building local-first AI tools &amp; focused software.">
+  <link rel="canonical" href="https://zeromax.cn/">
 
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="ZeroMax" />
-  <meta property="og:url" content="https://zeromax.cn/" />
-  <meta property="og:title" content="ZeroMax — From Zero to Max" />
-  <meta property="og:description" content="From zero to max. Building local-first AI tools &amp; focused software." />
-  <meta property="og:image" content="https://zeromax.cn/share.png" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
-  <meta property="og:image:alt" content="ZeroMax logo" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZeroMax">
+  <meta property="og:url" content="https://zeromax.cn/">
+  <meta property="og:title" content="ZeroMax — From Zero to Max">
+  <meta property="og:description" content="From zero to max. Building local-first AI tools &amp; focused software.">
+  <meta property="og:image" content="https://zeromax.cn/share.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="ZeroMax logo">
 
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="ZeroMax — From Zero to Max" />
-  <meta name="twitter:description" content="From zero to max. Building local-first AI tools &amp; focused software." />
-  <meta name="twitter:image" content="https://zeromax.cn/share.png" />
-  <meta name="twitter:image:alt" content="ZeroMax logo" />
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ZeroMax — From Zero to Max">
+  <meta name="twitter:description" content="From zero to max. Building local-first AI tools &amp; focused software.">
+  <meta name="twitter:image" content="https://zeromax.cn/share.png">
+  <meta name="twitter:image:alt" content="ZeroMax logo">
 
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <style>
     :root {
       --bg: #fafafa;
@@ -46,6 +46,8 @@
     }
     * { box-sizing: border-box; margin: 0; }
     body {
+      min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--fg);
       font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -210,6 +212,9 @@
   <footer>
     <span>© 2026 ZeroMax</span>
     <div class="links">
+      <a href="/products" lang="zh-CN">产品</a>
+      <a href="/privacy" lang="zh-CN">隐私政策</a>
+      <a href="/terms" lang="zh-CN">服务条款</a>
       <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
       <a href="https://github.com/zeromax-cn" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
     </div>
@@ -236,10 +241,10 @@
     <button type="button" class="close" aria-label="关闭">×</button>
     <h2 id="contact-title">需求咨询</h2>
     <form method="post" action="/api/contact">
-      <label>称呼<input name="name" autocomplete="name" required maxlength="50" autofocus /></label>
-      <label>邮箱或微信号<input name="contact" autocapitalize="none" spellcheck="false" required maxlength="254" /></label>
+      <label>称呼<input type="text" name="name" autocomplete="name" required maxlength="50" autofocus></label>
+      <label>邮箱或微信号<input type="text" name="contact" autocapitalize="none" spellcheck="false" required maxlength="254"></label>
       <label>需求简述<textarea name="message" required maxlength="2000" rows="4" placeholder="你希望我们帮你解决什么问题？"></textarea></label>
-      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <p role="status"></p>
       <button class="send" type="submit">提交需求</button>
     </form>

@@ -2,7 +2,7 @@
   "name": "website",
   "compatibility_date": "2026-12-26",
   "main": "worker.mjs",
-  "assets": { "directory": "./", "binding": "ASSETS" },
+  "assets": { "directory": "./", "binding": "ASSETS", "not_found_handling": "404-page" },
   "ratelimits": [
     {
       "name": "CONTACT_LIMITER",
