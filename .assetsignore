@@ -1,0 +1,6 @@
+.github/
+.git/
+.wrangler/
+wrangler.jsonc
+node_modules/
+.gitignore
