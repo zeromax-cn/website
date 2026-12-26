@@ -32,9 +32,9 @@ body {
 }
 .logo { width: 72px; height: 72px; margin-bottom: 28px; }
 .center h1 {
-  font-size: clamp(28px, 5vw, 38px);
+  font-size: clamp(60px, 8vw, 108px);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: -.075em;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
@@ -43,12 +43,6 @@ body {
   line-height: 1.7;
   color: var(--muted);
   margin-bottom: 36px;
-}
-.actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  justify-content: center;
 }
 .btn {
   display: inline-flex;
