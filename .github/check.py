@@ -15,6 +15,7 @@ pages = {
 }
 errors = []
 external = set()
+links = []
 
 for path, page in pages.items():
     metas = page.findall("./head/meta[@name='viewport']")
@@ -25,27 +26,55 @@ for path, page in pages.items():
     ):
         errors.append(f"{path}: expected width=device-width, initial-scale=1")
 
+    for selector in ("./head/meta[@property='og:image']", "./head/meta[@name='twitter:image']"):
+        for meta in page.findall(selector):
+            links.append((path, meta.get("content", "")))
     for node in page.iter():
         link = node.get("href", node.get("src"))
-        if link is None:
-            continue
-        url = urlsplit(urljoin(f"{origin}/{path}", link))
-        if url.scheme in ("mailto", "tel", "data"):
-            continue
-        if url.netloc != "zeromax.cn":
-            external.add(url.geturl())
-            continue
-        target = Path(unquote(url.path).lstrip("/"))
-        if target.is_dir():
-            target /= "index.html"
-        elif not target.suffix:
-            target = target.with_suffix(".html")
-        if not link or not target.is_file():
-            errors.append(f"{path}: broken link {link!r}")
-        elif url.fragment and target in pages and not any(
-            element.get("id") == unquote(url.fragment) for element in pages[target].iter()
-        ):
-            errors.append(f"{path}: missing anchor {link}")
+        if link is not None:
+            links.append((path, link))
+
+# Cloudflare publishes only the explicit exceptions in .assetsignore.
+published = {Path(line[1:]) for line in Path(".assetsignore").read_text().splitlines()
+             if line.startswith("!")}
+for path in published:
+    if not path.is_file():
+        errors.append(f"Missing published asset: {path}")
+    elif path.suffix in (".js", ".mjs", ".css"):
+        for ref in re.findall(r"""(?:from\s+|fetch\(|url\()\s*["']?([^"')\s]+)""", path.read_text()):
+            if ref.startswith(("/", "./", "../", "https://")):
+                links.append((path, ref))
+for path in pages:
+    if path not in published:
+        errors.append(f"Unpublished page: {path}")
+
+products = json.loads(Path("products.json").read_text())
+for product in products:
+    if not all(locale.get(key) for locale in (product, product["en"]) for key in ("name", "description")) or product["status"] not in ("内测中", "即将发布", "规划中", "已上线"):
+        errors.append(f"Invalid product: {product}")
+    if product.get("url") is not None:
+        if not product["url"].startswith(("/", "https://")):
+            errors.append(f"Invalid product URL: {product['url']}")
+        links.append((Path("products.html"), product["url"]))
+
+for path, link in links:
+    url = urlsplit(urljoin(f"{origin}/{path}", link))
+    if url.scheme in ("mailto", "tel", "data"):
+        continue
+    if url.netloc != "zeromax.cn":
+        external.add(url.geturl())
+        continue
+    target = Path(unquote(url.path).lstrip("/"))
+    if target.is_dir():
+        target /= "index.html"
+    elif not target.suffix:
+        target = target.with_suffix(".html")
+    if not link or target not in published or not target.is_file():
+        errors.append(f"{path}: broken link {link!r}")
+    elif url.fragment and target in pages and not any(
+        element.get("id") == unquote(url.fragment) for element in pages[target].iter()
+    ):
+        errors.append(f"{path}: missing anchor {link}")
 
 for link in sorted(external):
     result = subprocess.run([
@@ -54,11 +83,6 @@ for link in sorted(external):
     ])
     if result.returncode:
         errors.append(f"Unreachable: {link}")
-
-products = json.loads(Path("products.json").read_text())
-for product in products:
-    if not product["name"] or not product["description"] or product["status"] not in ("内测中", "即将发布"):
-        errors.append(f"Invalid product: {product}")
 
 if errors:
     raise SystemExit("\n".join(errors))
