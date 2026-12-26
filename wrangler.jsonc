@@ -1,1 +1,13 @@
-﻿{"name":"website","compatibility_date":"2026-12-26","assets":{"directory":"./"}}
+{
+  "name": "website",
+  "compatibility_date": "2026-12-26",
+  "main": "worker.mjs",
+  "assets": { "directory": "./", "binding": "ASSETS" },
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Publish only files used by the website.
+*
+!index.html
+!contact.mjs
+!contact-validation.mjs
+!apple-touch-icon.png
+!favicon.ico
+!favicon.svg
+!robots.txt
+!share.png
+!sitemap.xml
