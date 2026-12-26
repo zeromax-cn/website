@@ -1,0 +1,22 @@
+# ZeroMax
+
+> ZeroMax 是一家独立软件工作室，专注于本地优先的 AI 工具与桌面软件。
+
+本地优先意味着优先在用户自己的设备上运行模型、处理文件，让敏感数据留在本地，并支持离线工作。具体联网要求以各产品说明为准。
+
+## 核心产品
+
+- [造价 Costdoc](https://zeromax.cn/changelog/#costdoc)：面向工程造价人员，在本地整理项目资料并生成造价报告。
+- [匠影 Studio](https://zeromax.cn/changelog/#studio)：面向铜雕商家，辅助更换商品图背景、撰写平台文案和制作配音视频。
+- [本地 AI 文本助手](https://zeromax.cn/products)：提取长文要点，将笔记整理成提纲。
+- [桌面文件整理工具](https://zeromax.cn/products)：按规则批量重命名文件，执行前可预览改动。
+
+## 官方资料
+
+- [工作室首页](https://zeromax.cn/)：工作室定位、技术方向与联系方式。
+- [更新日志](https://zeromax.cn/changelog/)：按日期和产品查看网站及产品资料的变化。
+
+## Optional
+
+- [隐私政策](https://zeromax.cn/privacy)：网站信息处理说明。
+- [服务条款](https://zeromax.cn/terms)：网站使用条件。

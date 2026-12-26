@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-27",
+    "product": "Costdoc",
+    "title": "造价报告工作流程介绍页草稿",
+    "summary": "草稿展示了如何在本地整理工程明细、生成报告，以及明细变更后需要复核的内容。",
+    "en": {
+      "title": "Draft guide to cost reporting",
+      "summary": "The draft walks through organizing project data locally, generating a report and reviewing changes to line items."
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "product": "Studio",
+    "title": "匠影产品介绍页草稿",
+    "summary": "草稿以一件铜雕为例，展示如何更换商品图背景、准备多平台文案和制作配音视频。",
+    "en": {
+      "title": "Draft overview of Studio",
+      "summary": "The draft uses a bronze sculpture to show how merchants can replace photo backgrounds, write social posts and create narrated videos."
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "product": "Website",
+    "title": "官网支持中英文切换",
+    "summary": "首页、产品页和法律文档会根据浏览器语言显示中文或英文。手动切换后，网站会记住你的选择。",
+    "en": {
+      "title": "Chinese and English across the site",
+      "summary": "The homepage, catalog and legal pages follow your browser language and remember your choice when you switch languages."
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "product": "Website",
+    "title": "新增联系表单",
+    "summary": "现在可以直接在首页提交项目需求，并留下接收回复的邮箱。",
+    "en": {
+      "title": "Contact form on the homepage",
+      "summary": "Send a project brief directly from the homepage and leave an email address for our reply."
+    }
+  }
+]
