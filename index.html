@@ -104,6 +104,50 @@
       h3 { margin-top: 18px; }
       footer { margin-top: 40px; flex-direction: column-reverse; align-items: start; }
     }
+    #contact {
+      margin: auto;
+      width: min(440px, 92vw);
+      padding: clamp(18px, 5vw, 30px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+    }
+    #contact::backdrop { background: rgba(0, 0, 0, 0.7); }
+    #contact h2 { font-size: 22px; line-height: 36px; }
+    #contact a { color: inherit; }
+    #contact button {
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    #contact button:hover { opacity: 0.85; }
+    #contact .close { float: right; padding: 0; width: 36px; height: 36px; line-height: 1; font-size: 22px; }
+    #contact label { display: block; margin-top: 18px; }
+    #contact input, #contact textarea {
+      display: block;
+      width: 100%;
+      margin-top: 7px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hover);
+      border-radius: 9px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 16px;
+      resize: vertical;
+    }
+    #contact .send { background: var(--fg); color: var(--bg); width: 100%; }
+    #contact .send:disabled { cursor: wait; opacity: 0.6; }
+    #contact p { margin-top: 14px; text-align: center; line-height: 1.6; }
+    #contact [role="status"]:empty { margin-top: 20px; }
+    #contact [role="status"]:not(:empty) { margin-bottom: 14px; }
+    #contact .trap { position: absolute; left: -10000px; }
   </style>
 </head>
 <body>
@@ -121,7 +165,7 @@
     </div>
     <nav>
       <a href="#capabilities">Capabilities</a>
-      <a href="mailto:hi@zeromax.cn">Contact <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
+      <a id="open-contact" href="mailto:hi@zeromax.cn">Contact <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
     </nav>
   </header>
   <main>
@@ -188,5 +232,19 @@
       rings.appendChild(ring);
     }
   </script>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <button type="button" class="close" aria-label="关闭">×</button>
+    <h2 id="contact-title">需求咨询</h2>
+    <form method="post" action="/api/contact">
+      <label>称呼<input name="name" autocomplete="name" required maxlength="50" autofocus /></label>
+      <label>邮箱或微信号<input name="contact" autocapitalize="none" spellcheck="false" required maxlength="254" /></label>
+      <label>需求简述<textarea name="message" required maxlength="2000" rows="4" placeholder="你希望我们帮你解决什么问题？"></textarea></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <p role="status"></p>
+      <button class="send" type="submit">提交需求</button>
+    </form>
+    <p>也可以直接写信至 <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a></p>
+  </dialog>
+  <script type="module" src="/contact.mjs"></script>
 </body>
 </html>
