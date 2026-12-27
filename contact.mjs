@@ -21,7 +21,7 @@ form.addEventListener("submit", async event => {
   if (error) {
     const errors = {
       name: "Enter a name of up to 50 characters.",
-      contact: "Enter a valid email or a 6–20 character WeChat ID starting with a letter.",
+      contact: "Enter a valid email address.",
       message: "Describe your project in up to 2,000 characters.",
     };
     status.textContent = chinese() ? error : errors[field];

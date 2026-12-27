@@ -24,11 +24,11 @@ function apply(zh) {
   if (document.querySelector('title[data-en]')) {
     description.content = document.querySelector('.intro').textContent;
   } else if (document.querySelector('.hero')) {
-    document.title = zh ? 'ZeroMax — 从零开始，做到极致' : 'ZeroMax — From Zero to Max';
+    document.title = zh ? 'ZeroMax — 本地优先的软件开发' : 'ZeroMax — Local-first Software';
     description.content = zh ? document.querySelector('.hero p').textContent : originalDescription;
     document.querySelector('.close').ariaLabel = zh ? '关闭' : 'Close';
     document.querySelector('textarea').placeholder = zh ? '你希望我们帮你解决什么问题？' : 'What would you like us to help with?';
-  } else if (description) {
+  } else if (description && document.querySelector(".intro")) {
     document.title = heading.textContent + ' — ZeroMax';
     description.content = document.querySelector('.intro').textContent;
   } else {
