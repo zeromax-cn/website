@@ -1,5 +1,7 @@
 # Publish only files used by the website.
 *
+# Traverse directories while keeping files opt-in.
+!**/
 !index.html
 !contact.mjs
 !contact-validation.mjs
@@ -14,6 +16,10 @@
 !products.html
 !products.json
 !products.js
+!tools/cost/app.js
+!tools/cost/calc.js
+!tools/cost/index.html
+!tools/cost/style.css
 !site.css
 !404.html
 !language.css
