@@ -14,6 +14,10 @@
 !products.html
 !products.json
 !products.js
+!tools/cost/app.js
+!tools/cost/calc.js
+!tools/cost/index.html
+!tools/cost/style.css
 !site.css
 !404.html
 !language.css
