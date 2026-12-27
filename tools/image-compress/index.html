@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; form-action 'none'; base-uri 'none'">
+    <title>图片批量压缩 — ZeroMax</title>
+    <link rel="icon" href="../logo.svg">
+    <link rel="stylesheet" href="../style.css">
+    <script defer src="../shared.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../index.html"
+        ><img src="../logo.svg" alt="" width="38" height="38">ZeroMax</a
+      >
+      <a href="../index.html">← 全部工具</a>
+    </header>
+    <main>
+      <h1>图片批量压缩</h1>
+      <div class="panel controls">
+        <label class="drop">
+          <input
+            id="files"
+            type="file"
+            multiple
+            accept="image/png,image/jpeg,image/webp">
+          <strong>＋ 选择或拖入图片</strong>
+          PNG · JPEG · WebP
+        </label>
+        <div class="row">
+          <label
+            >输出格式
+            <select id="format">
+              <option value="webp">WebP</option>
+              <option value="jpeg">JPEG</option>
+              <option value="png">PNG</option>
+            </select>
+          </label>
+          <label
+            >质量 <span aria-hidden="true"></span
+            ><input
+              type="range"
+              id="quality"
+              min="1"
+              max="100"
+              value="80"
+              data-unit="%"></label>
+          <label
+            >尺寸比例 <span aria-hidden="true"></span
+            ><input
+              type="range"
+              id="scale"
+              min="5"
+              max="100"
+              value="100"
+              data-unit="%"></label>
+        </div>
+        <p>
+          PNG 使用无损编码，可降低尺寸比例来减小体积。JPEG
+          透明区域填白。动画仅保留首帧。
+        </p>
+        <div class="row">
+          <button type="button" id="pack" disabled>下载 ZIP</button>
+          <button type="button" id="clear">清空</button>
+          <p role="status" id="info">可一次选择多张图片</p>
+        </div>
+        <div id="results"></div>
+      </div>
+    </main>
+    <footer>所有处理均在本地浏览器完成，文件不会上传至任何服务器</footer>
+  </body>
+</html>
