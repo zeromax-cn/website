@@ -31,6 +31,7 @@
 ## 官方资料
 
 - [数据安全](https://zeromax.cn/security/)：了解本地处理方式和安全问题报告渠道。
+- [单机版离线评估](https://zeromax.cn/offline-trust/)：查看本地存储、离线解析性能和安全自查方法。
 
 - [工作室首页](https://zeromax.cn/)：工作室定位、技术方向与联系方式。
 - [更新日志](https://zeromax.cn/changelog/)：按日期和产品查看网站及产品资料的变化。
