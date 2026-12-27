@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+    <title>
+      工程造价计算器｜增值税含税与不含税换算、取费下浮率、工期计算 - ZeroMax
+    </title>
+    <meta
+      name="description"
+      content="免费造价离线工具，支持批量增值税含税与不含税换算、综合税率、工程取费与下浮率估算、合同工期顺延及费用分摊。纯浏览器本地计算，工程数据不上传服务器。">
+    <meta
+      name="keywords"
+      content="工程造价计算器,不含税换算,综合税率,下浮率,合同工期计算器,造价离线工具,Costdoc">
+    <link rel="canonical" href="https://zeromax.cn/tools/cost/">
+    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ZeroMax 工程造价计算器",
+        "url": "https://zeromax.cn/tools/cost/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "zh-CN",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "featureList": [
+          "增值税含税与不含税换算",
+          "工程取费估算",
+          "工期计算与费用分摊"
+        ]
+      }
+    </script>
+    <script defer src="calc.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body spellcheck="false">
+    <header>
+      <a href="/" class="brand"
+        ><svg width="32" viewBox="0 0 120 120" aria-hidden="true">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="10"
+            stroke-linecap="square"
+          >
+            <path d="M20 30H52M20 90H52" />
+            <rect x="58" y="30" width="40" height="60" rx="20" />
+            <path d="M22 88L92 34" stroke="var(--bg)" stroke-width="16" />
+            <path d="M22 88L92 34" />
+          </g></svg
+        >ZeroMax</a
+      ><a href="/">返回官网 ↗</a>
+    </header>
+    <main>
+      <div class="hero">
+        <small>TOOLS　 /　 COST ENGINEERING</small>
+        <h1>工程造价计算器</h1>
+        <div class="privacy">
+          <svg
+            width="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2L3 6V12Q4 19 12 22Q20 19 21 12V6Z M8 11L11 14L16 9"
+            /></svg
+          >纯本地计算，工程数据不上传服务器
+        </div>
+        <svg
+          class="drawing"
+          viewBox="0 0 340 170"
+          fill="none"
+          stroke="currentColor"
+          aria-hidden="true"
+        >
+          <defs>
+            <g id="floor">
+              <path
+                d="M20 80L150 15L310 95L180 160Z M20 80v5l160 80 130-65v-5M180 160v5"
+              />
+              <path
+                opacity=".4"
+                d="M46 67l160 80M72 54l160 80M98 41l160 80M124 28l160 80M52 96l130-65M84 112l130-65M116 128l130-65M148 144l130-65"
+              />
+            </g>
+          </defs>
+          <g transform="translate(0 4) scale(1 .64)">
+            <g opacity=".45" stroke-dasharray="5 5">
+              <path
+                d="M20 0v250M150 0v250M310 0v250M180 0v250M0 70l330 165M0 180L330 15"
+              />
+            </g>
+            <use href="#floor" y="80" opacity=".4" />
+            <use href="#floor" y="40" opacity=".7" />
+            <use href="#floor" />
+          </g>
+        </svg>
+      </div>
+      <nav aria-label="计算工具">
+        <button type="button" aria-pressed="true">增值税换算</button
+        ><button type="button" aria-pressed="false">取费与下浮</button
+        ><button type="button" aria-pressed="false">工期与分摊</button>
+      </nav>
+      <article>
+        <div class="inputs">
+          <section>
+            <h2>增值税换算</h2>
+            <div class="switch">
+              <button type="button" aria-pressed="true">含税 → 不含税</button
+              ><button type="button" aria-pressed="false">不含税 → 含税</button>
+            </div>
+            <label for="rate">默认税率（%）</label>
+            <div class="rates">
+              <button type="button">9%</button><button type="button">3%</button><button type="button">1%</button
+              ><button type="button">6%</button
+              ><input type="text"
+                id="rate"
+                inputmode="decimal"
+                value="9"
+                aria-label="自定义税率百分比">
+            </div>
+            <div class="line">
+              <label for="amount">含税金额（元）</label
+              ><button type="button" id="clear">清空</button>
+            </div>
+            <textarea
+              id="amount"
+              rows="4"
+              placeholder="10900　9%&#10;10300　3%"
+            >
+10900.00</textarea>
+            <p>
+              可粘贴 Excel 多行数据，每行一个金额，第二列可填税率（如
+              3%），用空格或制表符分隔。
+            </p>
+          </section>
+          <section hidden>
+            <h2>工程取费估算</h2>
+            <label
+              >不含税基准价（元）<input type="text" value="100000" inputmode="decimal"></label>
+            <div class="grid">
+              <label>下浮率（%）<input type="text" value="5" inputmode="decimal"></label>
+              <label
+                >安全文明施工费（%）<input type="text" value="2" inputmode="decimal"></label>
+              <label>规费（%）<input type="text" value="1" inputmode="decimal"></label>
+              <label>税金（%）<input type="text" value="9" inputmode="decimal"></label>
+            </div>
+            <p>
+              安全文明施工费和规费均按下浮后价格计取，两项加回后计税。示例比例仅供估算，请以合同和当地规定为准。
+            </p>
+          </section>
+          <section hidden>
+            <h2>合同工期与费用分摊</h2>
+            <div class="grid">
+              <label>开始日期<input type="date"></label
+              ><label>结束日期<input type="date"></label>
+              <label>顺延天数<input type="text" inputmode="numeric" value="7"></label
+              ><label
+                >总费用（元）<input type="text" inputmode="decimal" value="10000"></label>
+            </div>
+            <div class="switch">
+              <button type="button" aria-pressed="true">按天分摊</button
+              ><button type="button" aria-pressed="false">按月分摊</button>
+            </div>
+            <p>
+              工期含首尾两天，按自然日计算。费用按原合同期均摊，跨月时每个涉及的自然月计一期。顺延从结束次日起算。
+            </p>
+          </section>
+        </div>
+        <aside>
+          <div class="line">
+            <h2>计算结果</h2>
+            <button type="button" id="copy">复制结果</button>
+          </div>
+          <div id="result" aria-live="polite"></div>
+        </aside>
+      </article>
+      <footer>
+        <div>
+          <strong>造价 · Costdoc</strong> <span>单机买断版</span>
+          <p>需要在本地处理更多造价文档？了解 Costdoc 的功能与授权方式。</p>
+        </div>
+        <a href="mailto:hi@zeromax.cn?subject=Costdoc">联系咨询 ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
