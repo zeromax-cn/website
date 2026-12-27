@@ -1,20 +1,19 @@
-"""Rebuild sitemap.xml from public HTML routes and planned core pages."""
+"""Rebuild sitemap.xml from published HTML routes."""
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://zeromax.cn"
-PLANNED = {"/downloads", "/security"}
 
 
 def routes():
-    paths = set(PLANNED)
-    for page in ROOT.rglob("*.html"):
-        relative = page.relative_to(ROOT)
-        if any(part.startswith(".") or part in {"node_modules", "test", "scripts"}
-               for part in relative.parts):
+    paths = set()
+    for entry in (ROOT / ".assetsignore").read_text().splitlines():
+        if not entry.startswith("!") or not entry.endswith(".html"):
             continue
+        relative = Path(entry[1:])
+        page = ROOT / relative
         if page.name == "404.html":
             continue
         path = relative.parent if page.name == "index.html" else relative.with_suffix("")

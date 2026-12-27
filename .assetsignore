@@ -8,6 +8,9 @@
 !favicon.svg
 !robots.txt
 !share.png
+!changelog/entries.json
+!changelog/index.html
+!llms.txt
 !sitemap.xml
 !privacy.html
 !terms.html
