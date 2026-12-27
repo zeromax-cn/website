@@ -111,6 +111,19 @@ def check_metadata(path, page):
     require(not types, f"JSON-LD types {types}")
 
 
+receipt_peak_mib = "43.70"
+trust = pages[Path("offline-trust/index.html")]
+rows = [row for row in trust.iter("tr") if row.find("th/a[@href='/p/receipt/']") is not None]
+if len(rows) != 1 or rows[0].findtext("td[last()]", "").strip() != receipt_peak_mib:
+    errors.append(f"offline-trust: expected Receipt peak memory of {receipt_peak_mib} MiB")
+
+finance = pages[Path("solutions/finance-reconciliation/index.html")]
+samples = [" ".join("".join(p.itertext()).split()) for p in finance.findall(".//p[@class='sample']")]
+receipt = [sample for sample in samples if sample.startswith("Receipt ")]
+if len(receipt) != 1 or not receipt[0].endswith(f"峰值内存 {receipt_peak_mib} MiB"):
+    errors.append(f"finance-reconciliation: expected Receipt peak memory of {receipt_peak_mib} MiB")
+
+
 for path, page in pages.items():
     check_metadata(path, page)
     metas = page.findall("./head/meta[@name='viewport']")
