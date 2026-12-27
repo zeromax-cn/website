@@ -1,0 +1,52 @@
+[
+  {
+    "product_id": "costdoc",
+    "name": "造价 · Costdoc",
+    "tagline": "汇总工程量清单和项目资料，生成可编辑的造价编制说明。",
+    "version": null,
+    "release_date": null,
+    "status": "coming_soon",
+    "artifacts": [],
+    "changelog_url": "/changelog/"
+  },
+  {
+    "product_id": "tickets",
+    "name": "发票整理 · Tickets",
+    "tagline": "批量识别发票、核对金额，按项目整理报销明细。",
+    "version": null,
+    "release_date": null,
+    "status": "coming_soon",
+    "artifacts": [],
+    "changelog_url": "/changelog/"
+  },
+  {
+    "product_id": "receipt",
+    "name": "回单切分 · Receipt",
+    "tagline": "把多联银行回单分成独立文件，按交易信息命名归档。",
+    "version": null,
+    "release_date": null,
+    "status": "coming_soon",
+    "artifacts": [],
+    "changelog_url": "/changelog/"
+  },
+  {
+    "product_id": "auditdesk",
+    "name": "审计工作台 · AuditDesk",
+    "tagline": "在本机整理审计资料，核对明细并生成工作底稿。",
+    "version": null,
+    "release_date": null,
+    "status": "coming_soon",
+    "artifacts": [],
+    "changelog_url": "/changelog/"
+  },
+  {
+    "product_id": "hirelens",
+    "name": "简历筛选 · HireLens",
+    "tagline": "提取简历中的经历与技能，按岗位要求对照候选人。",
+    "version": null,
+    "release_date": null,
+    "status": "coming_soon",
+    "artifacts": [],
+    "changelog_url": "/changelog/"
+  }
+]

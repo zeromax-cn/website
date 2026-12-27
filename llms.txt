@@ -6,6 +6,8 @@
 
 ## 核心产品
 
+- [桌面软件下载中心](https://zeromax.cn/downloads/)：查看平台版本、SHA256 校验及安装放行指南。
+
 - [造价 Costdoc](https://zeromax.cn/p/costdoc/)：面向工程造价人员，在本地整理项目资料并生成造价报告。
 - [匠影 Studio](https://zeromax.cn/p/studio/)：面向铜雕商家，辅助更换商品图背景、撰写平台文案和制作配音视频。
 - [本地 AI 文本助手](https://zeromax.cn/products)：提取长文要点，将笔记整理成提纲。
