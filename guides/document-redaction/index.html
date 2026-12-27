@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>招聘简历与内审文档离线脱敏：为什么不能直接传公网 AI？ · ZeroMax</title>
+  <meta name="description" content="招聘简历、合同和内审底稿如何离线脱敏？按接收人筛选字段，清理文件元数据和隐藏文本，验证导出副本，降低公网 AI 上传与二次识别风险。">
+  <link rel="canonical" href="https://zeromax.cn/guides/document-redaction/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="ZeroMax">
+  <meta property="og:url" content="https://zeromax.cn/guides/document-redaction/">
+  <meta property="og:title" content="招聘简历与内审文档离线脱敏：为什么不能直接传公网 AI？ · ZeroMax">
+  <meta property="og:description" content="招聘简历、合同和内审底稿如何离线脱敏？按接收人筛选字段，清理文件元数据和隐藏文本，验证导出副本，降低公网 AI 上传与二次识别风险。">
+  <meta property="og:image" content="https://zeromax.cn/share.png">
+  <meta property="og:image:alt" content="ZeroMax 标志">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="招聘简历与内审文档离线脱敏：为什么不能直接传公网 AI？ · ZeroMax">
+  <meta name="twitter:description" content="招聘简历、合同和内审底稿如何离线脱敏？按接收人筛选字段，清理文件元数据和隐藏文本，验证导出副本，降低公网 AI 上传与二次识别风险。">
+  <meta name="twitter:image" content="https://zeromax.cn/share.png">
+  <meta name="twitter:image:alt" content="ZeroMax 标志">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/guides/document-redaction/",
+  "@type": "Article",
+  "name": "招聘简历与内审文档离线脱敏：为什么不能直接传公网 AI？",
+  "description": "招聘简历、合同和内审底稿如何离线脱敏？按接收人筛选字段，清理文件元数据和隐藏文本，验证导出副本，降低公网 AI 上传与二次识别风险。",
+  "inLanguage": "zh-CN",
+  "headline": "招聘简历与内审文档离线脱敏：为什么不能直接传公网 AI？",
+  "image": "https://zeromax.cn/share.png",
+  "mainEntityOfPage": "https://zeromax.cn/guides/document-redaction/",
+  "author": {
+    "@type": "Organization",
+    "name": "ZeroMax",
+    "url": "https://zeromax.cn/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/guides/document-redaction/",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "在 PDF 上画黑框算脱敏吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "黑框可能只是覆盖层，原文字仍可复制。应在副本中真正移除敏感内容和隐藏文本层，重新导出，并通过搜索、复制和目视检查。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "脱敏后的材料可以直接发给公网 AI 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "仍需评估能否重新识别个人、是否涉及商业秘密，以及单位是否批准该服务和用途。无法确认时保留在受控环境，演示可改用虚构数据。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "已经误传了原件怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "停止继续上传，按单位事件流程尽快报告。记录服务、时间、文件范围和共享状态，按授权撤销链接、申请删除并跟踪处置结果，避免在报告中再次扩散原文。"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/solutions/style.css">
+</head>
+<body>
+  <header><strong><a href="/">ZeroMax</a></strong><a href="/guides/">实操指南</a></header>
+  <main>
+    <h1>招聘简历与内审文档离线脱敏：为什么不能直接传公网 AI？</h1>
+    <p>面试官想让 AI 把十份简历排成技能表，内审同事想让它提取合同里的付款条件。前者只需要岗位证据，后者只需要条款和凭证关系。把整个文件夹拖进公共对话框，会连同身份证号、银行账号、报价和批注一起交给外部服务。</p>
+    <section>
+      <h2>为什么删掉聊天记录仍解决不了上传风险？</h2>
+      <p>文件在提交时就可能离开单位控制的设备。服务是否保留附件、如何记录日志、由谁访问、在哪里处理以及如何删除，取决于具体服务、账户设置和合同。关闭训练选项只回答了其中一个问题。未确认处理依据、授权范围和服务条件前，不要上传原件。</p>
+      <p>即使删掉姓名，“某县唯一分公司的财务负责人＋具体入职月份＋独有项目”也可能指向一个人。可通过映射表还原的编号仍有识别风险。先写清接收人需要回答的问题，再决定保留哪些信息。</p>
+    </section>
+    <section>
+      <h2>招聘初筛和内审复核需要不同的副本</h2>
+      <p><strong>给面试官的简历。</strong>在授权设备上用 <a href="/p/hirelens/">HireLens 本地解析和脱敏</a>，把姓名换成候选人编号，移除电话、证件号码、照片和详细住址。按岗位需要保留项目职责、使用的技术和可验证成果。联系方式由负责邀约的人员单独保管，初筛结果交给招聘人员复核。</p>
+      <p class="sample">改写示例　候选人 C07 · 两年采购系统实施经验 · 负责验收与培训</p>
+      <p>少量纯文本可先用<a href="/tools/resume-redact/">免费简历脱敏工具</a>检查常见字段。用虚构样本试一遍含空格的手机号、备用邮箱和紧急联系人，再逐段检查项目描述中是否留下客户姓名或网址。</p>
+      <p><strong>给复核人的审计摘录。</strong>保留只读原始证据，在受控目录用 <a href="/p/auditdesk/">AuditDesk 整理制度条款和复核底稿</a>。另制共享副本，将同一供应商在合同、发票和付款记录中统一记为 S03，保留必要的条款号与凭证索引，移除无关账户和签名。</p>
+      <p>若复核目标是判断付款是否超过审批限额，擅自把金额改成区间可能改变结论。应让获授权人员在受控环境核对准确金额，对外仅提供获准披露的结论。编号映射表与共享副本分开存放、分别授权。</p>
+    </section>
+    <section>
+      <h2>导出后，从接收人的角度验收</h2>
+      <ol>
+        <li><strong>检查文件外层</strong><p>用编号重命名，清理作者、修订、批注和附件。检查压缩包里的目录名、隐藏表以及可能同步到网盘的临时副本。</p></li>
+        <li><strong>检查文字和图片</strong><p>在另一阅读器打开副本，搜索原姓名、号码片段和邮箱域名。复制遮盖区域到本地纯文本编辑器，检查底层文字，再目视查看二维码、签章和截图。</p></li>
+        <li><strong>核对交付范围</strong><p>让同事仅凭副本尝试推断身份。记录用途、接收人、版本和到期时间，只交付复核通过的文件，按制度回收权限并清理临时件。</p></li>
+      </ol>
+      <p>处理前可按<a href="/offline-trust/">单机版离线核查方法</a>用虚构材料验证断网流程。离线处理仍需限制本机访问权限，检查同步目录、剪贴板共享和备份策略。</p>
+    </section>
+    <h2>常见问题</h2>
+    <details>
+      <summary>在 PDF 上画黑框算脱敏吗？</summary>
+      <p>黑框可能只是覆盖层，原文字仍可复制。应在副本中真正移除敏感内容和隐藏文本层，重新导出，并通过搜索、复制和目视检查。</p>
+    </details>
+    <details>
+      <summary>脱敏后的材料可以直接发给公网 AI 吗？</summary>
+      <p>仍需评估能否重新识别个人、是否涉及商业秘密，以及单位是否批准该服务和用途。无法确认时保留在受控环境，演示可改用虚构数据。</p>
+    </details>
+    <details>
+      <summary>已经误传了原件怎么办？</summary>
+      <p>停止继续上传，按单位事件流程尽快报告。记录服务、时间、文件范围和共享状态，按授权撤销链接、申请删除并跟踪处置结果，避免在报告中再次扩散原文。</p>
+    </details>
+  </main>
+  <footer><a href="/">© ZeroMax</a><a href="/guides/">实操指南</a><a href="/#solutions">行业方案</a><a href="/privacy">隐私政策</a></footer>
+</body>
+</html>

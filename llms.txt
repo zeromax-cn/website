@@ -25,6 +25,14 @@
 - [工程审计与内审合规底稿断网核查](https://zeromax.cn/solutions/audit-compliance/)：用 AuditDesk 在断网环境整理工程与内审证据，匹配适用制度条款，编制可追溯的复核底稿。
 - [HR 离线简历筛选与隐私脱敏](https://zeromax.cn/solutions/hr-privacy-screening/)：用 HireLens 在本机解析简历、脱敏个人信息，按岗位要求初筛并为面试官准备复核材料。
 
+## 实操指南
+
+- [离线办公实操指南](https://zeromax.cn/guides/)：财务对账、数电发票查重、工程造价核对和文档隐私脱敏的分步指南，含本地处理示例、异常排查和交付检查。
+- [招聘简历与内审文档离线脱敏：为什么不能直接传公网 AI？](https://zeromax.cn/guides/document-redaction/)：招聘简历、合同和内审底稿如何离线脱敏？按接收人筛选字段，清理文件元数据和隐藏文本，验证导出副本，降低公网 AI 上传与二次识别风险。
+- [工程造价编制说明与多表清单离线核对指南](https://zeromax.cn/guides/cost-document-check/)：套用造价模板后怎样排查旧项目名残留？从页眉、批注到导出 PDF，逐层核对清单、单位工程和总表，用差额定位漏项与重复汇总。
+- [代理记账与企业报销：数电发票 XML/PDF 离线查重与汇总](https://zeromax.cn/guides/invoice-deduplication/)：同一张数电发票收到 XML 和 PDF 如何避免重复报销？按购方分账、按票号跨月查重，用红字发票和分摊示例核对价税合计。
+- [银行电子回单 PDF 批量切分与自动重命名指南](https://zeromax.cn/guides/bank-receipts/)：一页多联的银行回单怎么拆？用本地 OCR 提取金额和交易对手，按收付方向批量命名，处理同名文件、跨页回单和月底对账差异。
+
 ## 免费工具
 
 - [本地工具箱](https://zeromax.cn/tools/)：在浏览器内处理文件和数据。

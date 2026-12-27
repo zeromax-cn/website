@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工程造价编制说明与多表清单离线核对指南 · ZeroMax</title>
+  <meta name="description" content="套用造价模板后怎样排查旧项目名残留？从页眉、批注到导出 PDF，逐层核对清单、单位工程和总表，用差额定位漏项与重复汇总。">
+  <link rel="canonical" href="https://zeromax.cn/guides/cost-document-check/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="ZeroMax">
+  <meta property="og:url" content="https://zeromax.cn/guides/cost-document-check/">
+  <meta property="og:title" content="工程造价编制说明与多表清单离线核对指南 · ZeroMax">
+  <meta property="og:description" content="套用造价模板后怎样排查旧项目名残留？从页眉、批注到导出 PDF，逐层核对清单、单位工程和总表，用差额定位漏项与重复汇总。">
+  <meta property="og:image" content="https://zeromax.cn/share.png">
+  <meta property="og:image:alt" content="ZeroMax 标志">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="工程造价编制说明与多表清单离线核对指南 · ZeroMax">
+  <meta name="twitter:description" content="套用造价模板后怎样排查旧项目名残留？从页眉、批注到导出 PDF，逐层核对清单、单位工程和总表，用差额定位漏项与重复汇总。">
+  <meta name="twitter:image" content="https://zeromax.cn/share.png">
+  <meta name="twitter:image:alt" content="ZeroMax 标志">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/guides/cost-document-check/",
+  "@type": "Article",
+  "name": "工程造价编制说明与多表清单离线核对指南",
+  "description": "套用造价模板后怎样排查旧项目名残留？从页眉、批注到导出 PDF，逐层核对清单、单位工程和总表，用差额定位漏项与重复汇总。",
+  "inLanguage": "zh-CN",
+  "headline": "工程造价编制说明与多表清单离线核对指南",
+  "image": "https://zeromax.cn/share.png",
+  "mainEntityOfPage": "https://zeromax.cn/guides/cost-document-check/",
+  "author": {
+    "@type": "Organization",
+    "name": "ZeroMax",
+    "url": "https://zeromax.cn/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/guides/cost-document-check/",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "全文搜索旧项目名为零，为什么打印时仍有旧名称？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "正文搜索可能不覆盖分节页眉、工作表打印设置或图片。逐节打开打印预览，检查首页、奇偶页和横向附表，再对照最终 PDF。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "总金额一致还需要查分表吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "需要。一栋楼多计和另一栋楼漏计可能相互抵消。逐个单位工程检查差额，并核对清单条数、专业归属和单项金额。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "差几分钱可以直接调总数吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先核实合同及计价文件约定的精度和取整顺序。保留复算过程，按项目规定处理尾差，避免用手填常数覆盖公式。"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/solutions/style.css">
+</head>
+<body>
+  <header><strong><a href="/">ZeroMax</a></strong><a href="/guides/">实操指南</a></header>
+  <main>
+    <h1>工程造价编制说明与多表清单离线核对指南</h1>
+    <p>送审前改完封面，第三节页眉却还写着上个标段。安装清单也刚加过一行，编制说明里的总造价和汇总表相差 3,600 元。此时直接把报告数字改到一致，会把真正出错的表留给下一次出稿。</p>
+    <section>
+      <h2>先固定本次送审版本，再清理旧项目名</h2>
+      <p>把本次确认的清单、计价依据和编制说明模板放入独立工作目录，记录文件版本、确认人和时间。另建项目字段表，列出项目全称、简称、标段、建设单位、地点和编制基准日，每个值旁注明依据文件及页码。</p>
+      <ol>
+        <li><strong>建旧词清单</strong><p>从旧封面和旧清单复制全称、独有地名、旧编号及简称。把“二标段”“Ⅱ标段”等写法分开查，换行拆开的名称用特征词再搜一次。</p></li>
+        <li><strong>逐处判断</strong><p>正文之外检查分节页眉页脚、文本框、工作表名、隐藏行列、打印标题和批注。历史参考项目若确需引用，记下保留理由，避免全局替换误改依据。</p></li>
+        <li><strong>更新出稿字段</strong><p>用 <a href="/p/costdoc/">CostDoc 在本地整理资料并生成报告</a>。对照字段表抽查封面、编制范围、计价说明和签章页，确认同一字段来自同一版本。</p></li>
+      </ol>
+    </section>
+    <section>
+      <h2>从分项到总表，每一层都算一次差额</h2>
+      <p>在本地工作簿另建核对表，列出标段、单位工程、专业、清单编码、来源单元格、明细复算值、上级引用值和差额。相同编码可能跨楼栋重复，先按工程分组，再用项目特征与计量单位区分同码条目。</p>
+      <p>先统一元与万元、含税与不含税、取整位置及费用范围。按约定计价规则复算分项合价，按专业汇总明细时排除小计行。再对照单位工程汇总表，分别检查措施项目、其他项目及税费的计入位置，最后核对编制说明引用的总额。</p>
+      <p class="sample">差额 ＝ 上级表引用值 − 同口径明细合计</p>
+      <p>例如建筑明细合计 126,400 元，安装明细合计 43,600 元。若同范围汇总表显示 166,400 元，差额就是 −3,600 元。把复算列按专业展开，若建筑差额为零、安装差额为 −3,600 元，就先查安装表新增行是否落在求和范围外。</p>
+      <p>可用<a href="/tools/cost/">工程造价计算器</a>独立复算关键数值。若正好差一整行，检查漏加或重复引用；若差额随行数逐渐增大，对比逐行取整和汇总后取整。记录每次修订的表名、单元格和前后数值，再从源表刷新报告。</p>
+    </section>
+    <section>
+      <h2>交付前在最终 PDF 上重做一次检查</h2>
+      <p>更新目录和域，断开对旧文件的依赖后在副本中重算，确认没有失效引用。导出后逐页检查分页、印章和表尾合计，再搜索旧词。扫描图片、嵌入图纸和不可检索的页眉需要目视复核。由第二人从报告总额反查到源表，处理并记录全部差异后再按审批流程送审。</p>
+    </section>
+    <h2>常见问题</h2>
+    <details>
+      <summary>全文搜索旧项目名为零，为什么打印时仍有旧名称？</summary>
+      <p>正文搜索可能不覆盖分节页眉、工作表打印设置或图片。逐节打开打印预览，检查首页、奇偶页和横向附表，再对照最终 PDF。</p>
+    </details>
+    <details>
+      <summary>总金额一致还需要查分表吗？</summary>
+      <p>需要。一栋楼多计和另一栋楼漏计可能相互抵消。逐个单位工程检查差额，并核对清单条数、专业归属和单项金额。</p>
+    </details>
+    <details>
+      <summary>差几分钱可以直接调总数吗？</summary>
+      <p>先核实合同及计价文件约定的精度和取整顺序。保留复算过程，按项目规定处理尾差，避免用手填常数覆盖公式。</p>
+    </details>
+  </main>
+  <footer><a href="/">© ZeroMax</a><a href="/guides/">实操指南</a><a href="/#solutions">行业方案</a><a href="/privacy">隐私政策</a></footer>
+</body>
+</html>
