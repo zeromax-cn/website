@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>财务票据查重与银行回单离线对账 · ZeroMax</title>
+  <meta name="description" content="在本机用 Tickets 查重发票、用 Receipt 切分银行回单，按交易流水核对报销台账与付款记录。">
+  <link rel="canonical" href="https://zeromax.cn/solutions/finance-reconciliation/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="ZeroMax">
+  <meta property="og:url" content="https://zeromax.cn/solutions/finance-reconciliation/">
+  <meta property="og:title" content="财务票据查重与银行回单离线对账 · ZeroMax">
+  <meta property="og:description" content="在本机用 Tickets 查重发票、用 Receipt 切分银行回单，按交易流水核对报销台账与付款记录。">
+  <meta property="og:image" content="https://zeromax.cn/share.png">
+  <meta property="og:image:alt" content="ZeroMax 标志">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="财务票据查重与银行回单离线对账 · ZeroMax">
+  <meta name="twitter:description" content="在本机用 Tickets 查重发票、用 Receipt 切分银行回单，按交易流水核对报销台账与付款记录。">
+  <meta name="twitter:image" content="https://zeromax.cn/share.png">
+  <meta name="twitter:image:alt" content="ZeroMax 标志">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/solutions/finance-reconciliation/",
+  "@type": "WebPage",
+  "name": "财务票据查重与银行回单离线对账",
+  "description": "在本机用 Tickets 查重发票、用 Receipt 切分银行回单，按交易流水核对报销台账与付款记录。",
+  "inLanguage": "zh-CN"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/solutions/finance-reconciliation/",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "一笔回单对应多张发票怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在台账中给各张发票标注同一付款流水号，汇总本次分摊金额后与回单核对。跨期未付的余额留待下期核销。"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/solutions/style.css">
+</head>
+<body>
+  <header><strong><a href="/">ZeroMax</a></strong><a href="/#solutions">行业方案</a></header>
+  <main>
+    <h1>财务票据查重与银行回单离线对账</h1>
+    <p>银行账号与供应商明细不宜上云。同一张发票可能被改名后重复提交，一笔合并付款也可能对应多张发票，仅凭金额勾对容易漏账。</p>
+    <section>
+      <h2>本地工作流</h2>
+      <ol>
+        <li><strong>票据查重</strong><p>用 Tickets 识别发票，复核疑似重复项的票号、开票日期和金额，保留原件。</p></li>
+        <li><strong>拆分回单</strong><p>用 Receipt 切分多页回单 PDF，检查识别出的交易日期、对方户名和金额。</p></li>
+        <li><strong>核销差异</strong><p>按流水号关联付款记录，再对照报销台账逐笔勾对，单列未匹配和部分付款项。</p></li>
+      </ol>
+    </section>
+    <section>
+      <h2>离线解析实测</h2>
+      <p class="sample">Tickets · 2,000 份样本 · 平均 0.19 ms/份 · 峰值内存 99.10 MiB</p>
+      <p class="sample">Receipt · 300 份样本 · 平均 1.13 ms/份 · 峰值内存 43.70 MiB</p>
+      <p>数据来自合成测试集，仅计解析环节，不含 OCR 和完整操作流程。样本量有限，建议在目标设备上用脱敏材料复测。</p>
+      <a href="/offline-trust/">查看测试口径与单机版离线安全核查方法 ↗</a>
+    </section>
+    <details>
+      <summary>一笔回单对应多张发票怎么办？</summary>
+      <p>在台账中给各张发票标注同一付款流水号，汇总本次分摊金额后与回单核对。跨期未付的余额留待下期核销。</p>
+    </details>
+    <nav aria-label="相关产品">
+      <a href="/p/tickets/">了解 Tickets ↗</a>
+      <a href="/p/receipt/">了解 Receipt ↗</a>
+    </nav>
+  </main>
+  <footer><a href="/">© ZeroMax</a><a href="/#solutions">行业方案</a><a href="/privacy">隐私政策</a></footer>
+</body>
+</html>

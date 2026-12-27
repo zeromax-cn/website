@@ -100,6 +100,7 @@
     .hero p { margin-top: 28px; font-size: clamp(17px, 1.55vw, 21px); color: var(--muted); max-width: 23em; }
     .sculpture { position: absolute; width: 48%; height: 94%; right: 0; top: 3%; }
     h2 { font-size: 23px; letter-spacing: -.04em; font-weight: 500; margin-bottom: 20px; }
+    #solutions { margin-top: 44px; }
     .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     article { padding: 28px; border: 1px solid var(--border); border-radius: 16px; background: linear-gradient(135deg,rgba(var(--ink),.06),rgba(var(--ink),.025)); }
     article svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.4; }
@@ -262,10 +263,20 @@
         </article>
       </div>
     </section>
+    <section id="solutions" aria-labelledby="solutions-heading">
+      <h2 id="solutions-heading" data-en="Industry solutions">行业方案</h2>
+      <div class="links">
+        <a href="/solutions/cost-engineering/" data-en="Cost engineering">工程造价离线出稿与多表核对</a>
+        <a href="/solutions/finance-reconciliation/" data-en="Finance reconciliation">财务票据查重与银行回单离线对账</a>
+        <a href="/solutions/audit-compliance/" data-en="Internal audit">工程审计与内审合规底稿断网核查</a>
+        <a href="/solutions/hr-privacy-screening/" data-en="Resume screening">HR 离线简历筛选与隐私脱敏</a>
+      </div>
+    </section>
   </main>
   <footer>
     <span>© 2026 ZeroMax</span>
     <div class="links">
+      <a href="/#solutions" data-en="Industry solutions">行业方案</a>
       <a href="/products" data-en="Products">产品</a>
       <a href="/downloads/" data-en="Downloads">下载中心</a>
       <a href="/tools/" data-en="Free tools">免费工具</a>

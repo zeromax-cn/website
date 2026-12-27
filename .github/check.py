@@ -60,6 +60,8 @@ def check_metadata(path, page):
         types = {"Organization", "WebSite"}
     elif route == "/offline-trust/":
         types = {"TechArticle", "FAQPage"}
+    elif route.startswith("/solutions/"):
+        types.add("FAQPage")
     elif route in desktop_routes:
         types = {"SoftwareApplication", "FAQPage"}
     elif route in web_routes:
