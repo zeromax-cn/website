@@ -18,7 +18,97 @@ errors = []
 external = set()
 links = []
 
+
+desktop_routes = {f"/p/{slug}/" for slug in ("costdoc", "tickets", "receipt", "auditdesk", "hirelens")}
+web_routes = {f"/tools/{slug}/" for slug in ("cost", "invoice-tax", "resume-redact")}
+
+
+def reject_constant(value):
+    # Python accepts NaN and Infinity by default, but JSON does not.
+    raise ValueError(f"Invalid JSON constant: {value}")
+
+
+def check_metadata(path, page):
+    route = "/" + (path.as_posix().removesuffix("index.html") if path.name == "index.html"
+                   else path.with_suffix("").as_posix())
+    url = origin + route
+    head = page.find("head")
+
+    def require(condition, field):
+        if not condition:
+            errors.append(f"{path}: invalid or missing {field}")
+
+    def meta(key):
+        attr = "property" if key.startswith("og:") else "name"
+        tags = head.findall(f"meta[@{attr}='{key}']")
+        require(len(tags) == 1 and tags[0].get("content", "").strip(), key)
+        return tags[0].get("content") if tags else None
+
+    require([link.get("href") for link in head.findall("link[@rel='canonical']")] == [url], "canonical")
+    require(meta("og:url") == url, "og:url")
+    require(meta("og:type") == "website", "og:type")
+    require(meta("twitter:card") == "summary", "twitter:card")
+    title = head.findtext("title", "").strip()
+    description = meta("description")
+    for prefix in ("og", "twitter"):
+        require(meta(f"{prefix}:title") == title, f"{prefix}:title")
+        require(meta(f"{prefix}:description") == description, f"{prefix}:description")
+        require(meta(f"{prefix}:image") == origin + "/share.png", f"{prefix}:image")
+
+    types = {"WebPage"}
+    if route == "/":
+        types = {"Organization", "WebSite"}
+    elif route in desktop_routes:
+        types = {"SoftwareApplication", "FAQPage"}
+    elif route in web_routes:
+        types = {"WebApplication"}
+
+    scripts = head.findall("script[@type='application/ld+json']")
+    require(len(scripts) == len(types), "JSON-LD script count")
+    for script in scripts:
+        try:
+            data = json.loads(script.text or "", parse_constant=reject_constant)
+        except ValueError as exc:
+            errors.append(f"{path}: invalid JSON-LD: {exc}")
+            continue
+        if not isinstance(data, dict):
+            errors.append(f"{path}: expected a JSON-LD object")
+            continue
+        kind = data.get("@type")
+        require(data.get("@context") == "https://schema.org", "@context")
+        require(data.get("url") == url, "JSON-LD url")
+        require(kind in types, f"JSON-LD type {kind}")
+        types.discard(kind)
+        if kind != "FAQPage":
+            require(data.get("name", "").strip(), "name")
+        if kind == "Organization":
+            require(data.get("logo") == origin + "/share.png", "logo")
+        elif kind == "FAQPage":
+            visible = [(d.findtext("summary"), d.findtext("p")) for d in page.findall(".//details")]
+            if not visible:
+                section = page.find(".//section[@id='privacy']")
+                visible = [(section.findtext("h2"), section.findtext("p"))]
+            expected = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                        for q, a in visible]
+            require(data.get("mainEntity") == expected and all(q and a for q, a in visible), "visible FAQ")
+        else:
+            require(data.get("description") == description, "JSON-LD description")
+        if kind in ("SoftwareApplication", "WebApplication"):
+            require(data.get("applicationCategory") == "BusinessApplication", "applicationCategory")
+            features = data.get("featureList", [])
+            if kind == "SoftwareApplication":
+                require(set(data.get("operatingSystem", [])) == {"macOS", "Windows"}, "operatingSystem")
+                require("本地离线运行" in features, "offline feature")
+            else:
+                require(data.get("operatingSystem") == "Any" and data.get("browserRequirements"), "browser support")
+                require(data.get("isAccessibleForFree") is True, "isAccessibleForFree")
+                require(data.get("offers") == {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "free offer")
+                require(any("浏览器本地运行" in item for item in features), "browser-local feature")
+    require(not types, f"JSON-LD types {types}")
+
+
 for path, page in pages.items():
+    check_metadata(path, page)
     metas = page.findall("./head/meta[@name='viewport']")
     content = metas[0].get("content", "") if len(metas) == 1 else ""
     fields = re.sub(r"\s+", "", content.lower()).split(",")
