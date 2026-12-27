@@ -16,7 +16,7 @@ function send(body, env = {}) {
 }
 
 test("reject invalid data before sending", async () => {
-  for (const patch of [{ name: " " }, { contact: "bad@" }, { message: 42 }, { message: " " }]) {
+  for (const patch of [{ name: " " }, { contact: "bad@" }, { contact: "user_123" }, { message: 42 }, { message: " " }]) {
     assert.equal((await send({ ...valid, ...patch })).status, 400);
   }
   assert.equal((await send({ message: "x".repeat(16384) })).status, 413);
@@ -38,9 +38,9 @@ test("limit by Cloudflare client IP", async () => {
   assert.equal(response.headers.get("Retry-After"), "60");
 });
 
-test("send email and WeChat contacts as plain text to the fixed recipient", async t => {
+test("send email contacts as plain text to the fixed recipient", async t => {
   const api = t.mock.method(globalThis, "fetch", () => Response.json({ id: "test" }));
-  for (const contact of [valid.contact, "wechat_123"]) {
+  for (const contact of [valid.contact, "wang+trial@example.com"]) {
     const response = await send({ ...valid, contact }, { RESEND_API_KEY: "test-key" });
     assert.equal(response.status, 200);
     const [url, options] = api.mock.calls.at(-1).arguments;
@@ -49,7 +49,7 @@ test("send email and WeChat contacts as plain text to the fixed recipient", asyn
     assert.equal(options.headers.Authorization, "Bearer test-key");
     const mail = JSON.parse(options.body);
     assert.deepEqual(mail.to, ["hi@zeromax.cn"]);
-    assert.equal(mail.text, `称呼：小王\n邮箱 / 微信：${contact}\n\n需求简述：\n咨询产品开发`);
+    assert.equal(mail.text, `称呼：小王\n邮箱：${contact}\n\n需求简述：\n咨询产品开发`);
   }
 });
 

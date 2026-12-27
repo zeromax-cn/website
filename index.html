@@ -256,7 +256,7 @@
             <path d="m11 15 4 4 7-8"/>
           </svg>
           <h3 data-zh="隐私与数据安全">Private &amp; secure</h3>
-          <p data-zh="只收集必要信息。连接在线服务前，由你决定分享哪些内容。">Limit data collection and choose what leaves your device before you connect.</p>
+          <p data-zh="只收集必要信息。连接在线服务前，由你决定发送哪些内容。">Limit data collection and choose what leaves your device before you connect.</p>
           <a href="/security/" data-zh="数据安全 ↗">Data security ↗</a>
         </article>
       </div>
@@ -300,7 +300,7 @@
     <h2 id="contact-title" data-en="Project inquiry">需求咨询</h2>
     <form method="post" action="/api/contact">
       <label><span data-en="Name">称呼</span><input type="text" name="name" autocomplete="name" required maxlength="50" autofocus></label>
-      <label><span data-en="Email or WeChat ID">邮箱或微信号</span><input type="text" name="contact" autocapitalize="none" spellcheck="false" required maxlength="254"></label>
+      <label><span data-en="Email">电子邮箱</span><input type="email" name="contact" autocomplete="email" spellcheck="false" required maxlength="254"></label>
       <label><span data-en="Project details">需求简述</span><textarea name="message" required maxlength="2000" rows="4" placeholder="你希望我们帮你解决什么问题？"></textarea></label>
       <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <p role="status"></p>

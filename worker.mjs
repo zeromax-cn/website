@@ -45,7 +45,7 @@ async function handleContact(request, env) {
       from: "ZeroMax <contact@zeromax.cn>",
       to: ["hi@zeromax.cn"],
       subject: "ZeroMax 官网需求咨询",
-      text: `称呼：${name}\n邮箱 / 微信：${contact}\n\n需求简述：\n${message}`,
+      text: `称呼：${name}\n邮箱：${contact}\n\n需求简述：\n${message}`,
     }),
     signal: AbortSignal.timeout(10000),
   });

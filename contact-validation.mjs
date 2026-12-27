@@ -8,9 +8,8 @@ export function validateContact(data) {
     return { field: "name", error: "请输入称呼，最多 50 个字符。" };
   }
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const wechat = /^[a-zA-Z][\w-]{5,19}$/;
-  if (contact.length > 254 || !(email.test(contact) || wechat.test(contact))) {
-    return { field: "contact", error: "请输入有效邮箱，或以字母开头的 6–20 位微信号。" };
+  if (contact.length > 254 || !email.test(contact)) {
+    return { field: "contact", error: "请输入有效的电子邮箱地址。" };
   }
   if (!message || message.length > 2000) {
     return { field: "message", error: "请简述需求，最多 2000 个字符。" };
