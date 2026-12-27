@@ -18,6 +18,13 @@
 - [本地 AI 文本助手](https://zeromax.cn/products)：提取长文要点，将笔记整理成提纲。
 - [桌面文件整理工具](https://zeromax.cn/products)：按规则批量重命名文件，执行前可预览改动。
 
+## 行业方案
+
+- [工程造价离线出稿与多表核对](https://zeromax.cn/solutions/cost-engineering/)：用 CostDoc 在本机整理工程资料，核对清单、汇总表与报告中的工程量和金额，再生成造价报告。
+- [财务票据查重与银行回单离线对账](https://zeromax.cn/solutions/finance-reconciliation/)：在本机用 Tickets 查重发票、用 Receipt 切分银行回单，按交易流水核对报销台账与付款记录。
+- [工程审计与内审合规底稿断网核查](https://zeromax.cn/solutions/audit-compliance/)：用 AuditDesk 在断网环境整理工程与内审证据，匹配适用制度条款，编制可追溯的复核底稿。
+- [HR 离线简历筛选与隐私脱敏](https://zeromax.cn/solutions/hr-privacy-screening/)：用 HireLens 在本机解析简历、脱敏个人信息，按岗位要求初筛并为面试官准备复核材料。
+
 ## 免费工具
 
 - [本地工具箱](https://zeromax.cn/tools/)：在浏览器内处理文件和数据。
