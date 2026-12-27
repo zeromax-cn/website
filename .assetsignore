@@ -52,3 +52,10 @@
 !tools/style.css
 !tools/watermark/app.js
 !tools/watermark/index.html
+!tools/invoice-tax/index.html
+!tools/invoice-tax/app.js
+!tools/invoice-tax/calc.js
+!tools/resume-redact/index.html
+!tools/resume-redact/app.js
+!tools/resume-redact/redact.js
+!tools/local.js

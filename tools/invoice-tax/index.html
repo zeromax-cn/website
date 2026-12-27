@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+>
+    <title>增值税价税分离、财务大写金额转换与报销小计免费工具 — ZeroMax</title>
+    <link rel="canonical" href="https://zeromax.cn/tools/invoice-tax/">
+    <link rel="icon" href="../logo.svg">
+    <link rel="stylesheet" href="../style.css">
+    <meta
+      name="description"
+      content="分离含税价与税额，转换人民币财务大写，按发票逐笔计算报销小计。纯本地浏览器计算，数据不上传服务器。"
+>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><img src="../logo.svg" alt="" width="38" height="38">ZeroMax</a
+      >
+      <a href="/tools/">← 全部工具</a>
+    </header>
+    <main>
+      <div class="local-tool">
+        <h1>增值税价税分离</h1>
+        <p class="string">纯本地浏览器计算，数据不上传服务器</p>
+        <p>分离含税价与税额，转换人民币财务大写，按发票逐笔计算报销小计。</p>
+        <div class="row settings">
+          <label
+            >金额类型<select id="mode">
+              <option value="gross">含税金额 → 不含税金额</option>
+              <option value="net">不含税金额 → 含税金额</option>
+            </select></label
+          >
+          <label
+            >增值税税率（%）<input
+              id="rate"
+              type="text"
+              inputmode="decimal"
+              value="13"
+              list="rates"
+              autocomplete="off"
+></label>
+          <datalist id="rates">
+            <option value="13"></option>
+            <option value="9"></option>
+            <option value="6"></option>
+            <option value="5"></option>
+            <option value="3"></option>
+            <option value="1"></option>
+            <option value="0"></option>
+          </datalist>
+        </div>
+        <div class="grid editor">
+          <label
+            >发票金额（元）<textarea
+              id="source"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="每行一笔，同一税率。例如&#10;1130.00&#10;226.00"
+            ></textarea>
+          </label>
+          <section class="panel totals" aria-label="报销小计">
+            <p id="count">报销小计 · 0 笔</p>
+            <strong id="gross">¥0.00</strong>
+            <div>不含税金额 <b id="net">¥0.00</b></div>
+            <div>增值税额 <b id="tax">¥0.00</b></div>
+            <p>价税合计（人民币大写）</p>
+            <b id="upper">零元整</b>
+          </section>
+        </div>
+        <div class="row">
+          <button type="button" id="copy" disabled>一键复制</button>
+          <button type="button" id="sample">填入示例数据</button>
+          <button type="button" id="clear">清空</button>
+          <p role="status" id="feedback"></p>
+        </div>
+        <p>
+          每行输入一笔同税率金额。逐笔换算并四舍五入到分，再汇总。报销时请以发票票面为准。
+        </p>
+        <aside class="panel row">
+          <div>
+            <h2><a href="/p/tickets/">发票整理 · Tickets ↗</a></h2>
+            <p>发票多时，用单机版批量识别、查重，按项目生成报销台账。</p>
+          </div>
+          <a class="download" href="/downloads/#tickets">下载单机版</a>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      所有处理均在本地浏览器完成，文件不会上传至任何服务器
+      <div class="site-links">
+        <a href="/downloads/">下载中心</a>
+        <a href="/">官网首页</a>
+        <a href="/security/">数据安全</a>
+        <a href="/changelog/">更新日志</a>
+      </div>
+    </footer>
+  </body>
+</html>

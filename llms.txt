@@ -21,6 +21,8 @@
 ## 免费工具
 
 - [本地工具箱](https://zeromax.cn/tools/)：在浏览器内处理文件和数据。
+- [增值税价税分离](https://zeromax.cn/tools/invoice-tax/)：分离含税价与税额，转换人民币财务大写，按发票逐笔计算报销小计。
+- [简历隐私一键脱敏](https://zeromax.cn/tools/resume-redact/)：在本地抹除手机号、邮箱、身份证号、住址和银行卡号，或替换为占位符。
 - [工程造价计算器](https://zeromax.cn/tools/cost/)：换算增值税、估算取费和计算工期。
 - [图片水印](https://zeromax.cn/tools/watermark/)：在本地给图片添加水印。
 - [JSON 查看器](https://zeromax.cn/tools/json/)：校验、格式化并查看数据结构。
