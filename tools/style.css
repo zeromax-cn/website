@@ -311,3 +311,56 @@ summary {
     gap: 8px;
   }
 }
+
+.local-tool {
+  display: grid;
+  gap: 16px;
+}
+.local-tool h1 {
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+.local-tool .string {
+  font-weight: 600;
+}
+.local-tool .settings label {
+  max-width: 320px;
+}
+.local-tool textarea {
+  display: block;
+  margin-top: 8px;
+  height: clamp(260px, 36dvh, 440px);
+  resize: vertical;
+}
+.totals {
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.totals strong {
+  font-size: clamp(26px, 4vw, 42px);
+  line-height: 1.2;
+}
+.totals div,
+.local-tool aside {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.totals div {
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.local-tool aside {
+  margin-top: 20px;
+}
+.local-tool h2 {
+  margin-top: 0;
+}
+.local-tool h2 a:hover {
+  text-decoration: underline;
+}

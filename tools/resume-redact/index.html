@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+>
+    <title>简历隐私一键脱敏免费工具 — ZeroMax</title>
+    <link rel="canonical" href="https://zeromax.cn/tools/resume-redact/">
+    <link rel="icon" href="../logo.svg">
+    <link rel="stylesheet" href="../style.css">
+    <meta
+      name="description"
+      content="在本地抹除手机号、邮箱、身份证号、住址和银行卡号，或替换为占位符。纯本地浏览器计算，数据不上传服务器。"
+>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><img src="../logo.svg" alt="" width="38" height="38">ZeroMax</a
+      >
+      <a href="/tools/">← 全部工具</a>
+    </header>
+    <main>
+      <div class="local-tool">
+        <h1>简历隐私一键脱敏</h1>
+        <p class="string">纯本地浏览器计算，数据不上传服务器</p>
+        <p>
+          在本地抹除手机号、邮箱、身份证号、住址和银行卡号，或替换为占位符。
+        </p>
+        <div class="row settings">
+          <label
+            >脱敏方式<select id="mode">
+              <option value="mask">替换为占位符</option>
+              <option value="erase">直接抹除</option>
+            </select></label
+          >
+        </div>
+        <div class="grid editor">
+          <label
+            >简历原文<textarea
+              id="source"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="粘贴简历文本，自动识别敏感信息…"
+            ></textarea>
+          </label>
+          <label
+            >脱敏预览<textarea
+              id="preview"
+              readonly
+              spellcheck="false"
+              placeholder="处理结果将在这里显示"
+            ></textarea>
+          </label>
+        </div>
+        <div class="row">
+          <button type="button" id="copy" disabled>一键复制</button>
+          <button type="button" id="sample">填入示例数据</button>
+          <button type="button" id="clear">清空</button>
+          <p role="status" id="feedback"></p>
+        </div>
+        <p>
+          优先识别中国大陆常见号码和带“住址”“地址”等标签的单行住址。住址请单独一行，特殊格式可能漏删或误删，分享前请逐行复核。
+        </p>
+        <aside class="panel row">
+          <div>
+            <h2><a href="/p/hirelens/">简历筛选 · HireLens ↗</a></h2>
+            <p>需要批量筛选时，用单机版在本地解析简历、脱敏并按岗位评分。</p>
+          </div>
+          <a class="download" href="/downloads/#hirelens">下载单机版</a>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      所有处理均在本地浏览器完成，文件不会上传至任何服务器
+      <div class="site-links">
+        <a href="/downloads/">下载中心</a>
+        <a href="/">官网首页</a>
+        <a href="/security/">数据安全</a>
+        <a href="/changelog/">更新日志</a>
+      </div>
+    </footer>
+  </body>
+</html>
