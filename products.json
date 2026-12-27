@@ -10,6 +10,46 @@
     "url": "/p/costdoc/"
   },
   {
+    "name": "发票整理 · Tickets",
+    "description": "批量识别电子发票，查重并按项目整理报销台账。",
+    "status": "即将发布",
+    "en": {
+      "name": "Tickets",
+      "description": "Read electronic invoices, flag duplicates and build an expense ledger by project."
+    },
+    "url": "/p/tickets/"
+  },
+  {
+    "name": "回单切分 · Receipt",
+    "description": "切分银行回单 PDF，用 OCR 识别交易明细并汇总。",
+    "status": "即将发布",
+    "en": {
+      "name": "Receipt",
+      "description": "Split bank receipt PDFs, read transactions with OCR and total the amounts."
+    },
+    "url": "/p/receipt/"
+  },
+  {
+    "name": "审计工作台 · AuditDesk",
+    "description": "整理工程与内审材料，匹配制度条款并编制复核底稿。",
+    "status": "即将发布",
+    "en": {
+      "name": "AuditDesk",
+      "description": "Organize project and internal audit files, match policy clauses and prepare working papers."
+    },
+    "url": "/p/auditdesk/"
+  },
+  {
+    "name": "简历筛选 · HireLens",
+    "description": "在本地解析简历、脱敏并按岗位要求评分，生成面试提纲。",
+    "status": "即将发布",
+    "en": {
+      "name": "HireLens",
+      "description": "Parse and redact résumés locally, score against job criteria and draft interview questions."
+    },
+    "url": "/p/hirelens/"
+  },
+  {
     "name": "匠影 Studio",
     "description": "为铜雕商品换背景、写文案、制作配音视频。",
     "status": "预约演示",

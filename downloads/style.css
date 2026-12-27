@@ -72,3 +72,5 @@ footer { padding-top: 24px; border-top: 1px solid var(--border); }
   .title h2 { font-size: 19px; }
 }
 .icon svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+#catalog article:target { outline: 2px solid var(--accent); scroll-margin-top: 24px; }

@@ -1,4 +1,5 @@
 """Rebuild sitemap.xml from published HTML routes."""
+import json
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
@@ -36,11 +37,18 @@ def main():
     # Keep the curated descriptions and section order in llms.txt.
     guide = ROOT / "llms.txt"
     text = guide.read_text(encoding="utf-8")
-    url = ORIGIN + "/downloads/"
-    if "/downloads/" in paths and f"]({url})" not in text:
+    entries = [("/downloads/", "桌面软件下载中心", "查看平台版本、SHA256 校验及安装放行指南。")]
+    for product in json.loads((ROOT / "products.json").read_text(encoding="utf-8")):
+        entries.append((product["url"], product["name"], product["description"]))
+    missing = [
+        f"- [{name}]({ORIGIN}{route})：{description}"
+        for route, name, description in entries
+        if route in paths and f"]({ORIGIN}{route})" not in text
+    ]
+    if missing:
         anchor = "## 核心产品"
-        entry = f"- [桌面软件下载中心]({url})：查看平台版本、SHA256 校验及安装放行指南。"
-        guide.write_text(text.replace(anchor, anchor + "\n\n" + entry, 1), encoding="utf-8")
+        section = anchor + "\n\n" + "\n".join(missing)
+        guide.write_text(text.replace(anchor, section, 1), encoding="utf-8")
 
 
 if __name__ == "__main__":
