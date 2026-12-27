@@ -44,7 +44,7 @@ export function calculate(input, rate, inclusive) {
   for (const [index, line] of input.split("\n").entries()) {
     const value = line.trim();
     if (!value) continue;
-    if (!/^(?:\d{1,10}|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{1,2})?$/.test(value))
+    if (!/^(?:\d{1,10}|\d{1,3}(?:,\d{3}){1,2}|\d(?:,\d{3}){3})(?:\.\d{1,2})?$/.test(value))
       throw Error(
         `第 ${index + 1} 行金额有误，请输入非负金额，整数最多 10 位，小数最多 2 位。`,
       );
