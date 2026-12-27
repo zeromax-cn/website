@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/site.css">
+  <title>桌面软件下载中心 — ZeroMax</title>
+  <link rel="canonical" href="https://zeromax.cn/downloads/">
+  <link rel="stylesheet" href="/downloads/style.css">
+  <meta name="description" content="下载 ZeroMax 本地优先桌面软件，查看 macOS 与 Windows 安装指南、SHA256 校验及离线授权说明。">
+  <link rel="stylesheet" href="/language.css">
+  <script type="module" src="/language.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="">ZeroMax</a>
+    <div class="site-menu">
+      <a href="/products" data-en="Products">产品</a>
+      <a href="/downloads/" aria-current="page" data-en="Downloads">下载中心</a>
+      <a href="/tools/" data-en="Free tools">免费工具</a>
+      <button hidden type="button" id="language">中 / EN</button>
+    </div>
+  </header>
+  <main class="page">
+    <h1 data-en="Desktop downloads">桌面软件下载中心</h1>
+    <p class="intro"><span data-en="Run locally with an offline license. In offline mode, your files stay on your computer.">本地运行，离线授权。使用离线功能时，数据不出本机。</span>
+      <a href="/security/" data-en="Data security">数据安全</a></p>
+    <div class="toolbar">
+      <div role="group" aria-label="系统平台 / Platform" id="platforms">
+        <button type="button" value="macos-arm64" aria-pressed="true">macOS <span>Apple Silicon</span></button>
+        <button type="button" value="macos-x64" aria-pressed="false">macOS <span>Intel</span></button>
+        <button type="button" value="windows-x64" aria-pressed="false">Windows <span>x64</span></button>
+      </div>
+      <a href="#guide" data-en="Installation guide ↓">安装与放行指南 ↓</a>
+    </div>
+    <p id="notice" role="status"></p>
+    <noscript>请启用 JavaScript 查看安装包，或发邮件至 hi@zeromax.cn 预约试用。</noscript>
+    <div id="catalog" aria-live="polite"></div>
+    <section id="guide">
+      <h2 data-en="Installation &amp; security prompts">安装与系统放行指南</h2>
+      <p data-en="Only install official packages. Check the SHA256 and publisher first. If they don’t match or your system reports malware, stop and contact us.">仅安装官方来源的软件。先核对 SHA256 和发布者，如不匹配或系统提示恶意软件，请停止安装并联系我们。</p>
+      <details>
+        <summary data-en="Verify the download with SHA256">核对安装包的 SHA256</summary>
+        <p data-en="In your downloads folder, replace the sample filename with the actual ZIP name. Compare all 64 characters of the output with the checksum on the product card.">在下载目录打开终端或命令提示符，将示例文件名替换为实际 ZIP 文件名。输出的 64 位校验码应与卡片上的 SHA256 完全一致。</p>
+        <strong>macOS</strong>
+        <div class="command"><code>shasum -a 256 "Costdoc.zip"</code><button type="button" data-en="Copy">复制</button></div>
+        <strong>Windows</strong>
+        <div class="command"><code>certutil -hashfile "Costdoc.zip" SHA256</code><button type="button" data-en="Copy">复制</button></div>
+      </details>
+      <details>
+        <summary data-en="macOS · Install and open for the first time">macOS · 安装与首次打开放行</summary>
+        <p data-en="Check About This Mac. For an Apple M-series chip, choose Apple Silicon. For an Intel processor, choose Intel. Unzip the package and drag the app to Applications.">在「关于本机」中查看芯片。Apple M 系列选 Apple Silicon，Intel 处理器选 Intel。解压后将应用拖入「应用程序」。</p>
+        <p data-en="If macOS blocks a verified but unnotarized app on first launch, go to System Settings → Privacy &amp; Security → Open Anyway. Confirm the app name before opening.">已核验的应用若因未公证而在首次打开时被拦截，前往「系统设置 → 隐私与安全性 → 仍要打开」，确认应用名称后再打开。</p>
+        <p data-en="Advanced: This Terminal example clears all extended attributes of one trusted app, including quarantine. Replace the app name and check the exact path. Never target a parent folder.">高级选项：以下终端命令会清除指定应用的全部扩展属性，包括隔离标记。仅对已核验、可信的应用使用，先按实际名称修改路径，切勿指向上级目录。</p>
+        <div class="command"><code>xattr -cr "/Applications/Costdoc.app"</code><button type="button" data-en="Copy">复制</button></div>
+      </details>
+      <details>
+        <summary data-en="Windows x64 · Install and review SmartScreen">Windows x64 · 安装与 SmartScreen 放行</summary>
+        <p data-en="Extract the ZIP and launch the installer. If Microsoft Defender SmartScreen says the app is unrecognized, choose More info. Verify the file and publisher before choosing Run anyway. Keep Defender enabled.">解压 ZIP 并启动安装程序。如果 Microsoft Defender SmartScreen 提示应用无法识别，点击「更多信息」，再次确认文件和发布者可信后，点击「仍要运行」。请保持 Defender 开启。</p>
+      </details>
+    </section>
+    <div id="feedback" role="status"></div>
+    <script type="module" src="/downloads/app.js"></script>
+  </main>
+  <footer>
+    <span>© 2026 ZeroMax</span>
+    <div class="links">
+      <a href="/products" data-en="Products">产品</a>
+      <a href="/downloads/" data-en="Downloads">下载中心</a>
+      <a href="/tools/" data-en="Free tools">免费工具</a>
+      <a href="/security/" data-en="Data security">数据安全</a>
+      <a href="/changelog/" data-en="Changelog">更新日志</a>
+      <a href="/privacy" data-en="Privacy">隐私政策</a>
+      <a href="/terms" data-en="Terms">服务条款</a>
+      <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
+      <a href="https://github.com/zeromax-cn" target="_blank" rel="noopener">GitHub <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M2 2h8v8" stroke="currentColor" fill="none"/></svg></a>
+    </div>
+    <!-- 填写真实编号并取消注释，公安备案链接中的 code 也需替换。
+    <div class="records">
+      <a href="https://beian.miit.gov.cn/">省简称ICP备XXXXXXXX号-X</a>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=XXXXXXXXXXXXXX">省简称公网安备XXXXXXXXXXXXXX号</a>
+    </div>
+    -->
+  </footer>
+</body>
+</html>

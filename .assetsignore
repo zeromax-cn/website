@@ -12,6 +12,12 @@
 !share.png
 !changelog/entries.json
 !changelog/index.html
+!downloads/index.html
+!downloads/style.css
+!downloads/plan.svg
+!downloads/app.js
+!downloads/manifest.mjs
+!downloads/releases.json
 !llms.txt
 !sitemap.xml
 !security/index.html

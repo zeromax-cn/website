@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" fill="none" stroke="#289777" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="32" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 0 32 18M32 0 0 18" opacity=".24" stroke-width=".7"/>
+    </pattern>
+    <g id="floor">
+      <path fill="#45ac89" fill-opacity=".12" d="m83 106 96-54 80 45-96 54z"/>
+      <path d="M83 106v6l80 45 96-54v-6m-96 54v6m-64-60 80 45m-48-63 80 45m-48-63 80 45M99 115l96-54m-64 72 96-54" stroke-width=".8"/>
+    </g>
+  </defs>
+  <path d="M0 0h340v230H0z" fill="url(#grid)" stroke="none"/>
+  <path d="M83 44v130m80-88v136m96-186v134M179 9v117" stroke-dasharray="3 4" opacity=".55"/>
+  <use href="#floor" y="47"/>
+  <path d="M83 153v-38m16 47v-38m32 56v-38m32 56v-38m16 29v-38m32 20v-38m32 20v-38m16 29v-38" stroke-width="2"/>
+  <use href="#floor"/>
+  <path d="M83 106V68m16 47V77m32 56V95m32 56v-38m16 29v-38m32 20V86m32 20V68m16 29V59" stroke-width="2"/>
+  <use href="#floor" y="-47"/>
+  <path d="M65 173l80 45m-80-51v12m80 33v12m136-56V48m-6 0h12m-12 120h12M53 75h12m-6-6v12m233 21h12m-6-6v12"/>
+</svg>

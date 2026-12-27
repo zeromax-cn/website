@@ -61,6 +61,15 @@ for product in products:
             errors.append(f"Invalid product URL: {product['url']}")
         links.append((Path("products.html"), product["url"]))
 
+# Include links constructed by the downloads page, in either release format.
+manifest = Path("downloads/releases.json")
+links.append((Path("downloads/index.html"), "/downloads/releases.json"))
+for release in json.loads(manifest.read_text()):
+    if release.get("changelog_url"):
+        links.append((manifest, release["changelog_url"]))
+    for package in release.get("artifacts", release.get("downloads", [])):
+        links.append((manifest, package["url"]))
+
 # Ensure both discovery files cover the same canonical, public pages.
 locations = [node.text for node in ET.parse("sitemap.xml").iterfind(".//{*}loc")]
 references = re.findall(r"\]\(([^)]+)\)", Path("llms.txt").read_text())

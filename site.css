@@ -109,7 +109,7 @@ article p { flex: 1; margin-bottom: 24px; }
   padding: 2px 12px;
 }
 .beta { color: var(--accent); }
-.site-menu { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.site-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 14px; }
 .site-menu a { padding-block: 12px; text-decoration: none; }
 .site-menu a:hover { text-decoration: underline; }
 header {
