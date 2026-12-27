@@ -1,6 +1,6 @@
 import { chinese } from './language.js';
 
-const labels = { '内测中': 'Private beta', '即将发布': 'Coming soon', '已上线': 'Available', '规划中': 'Planned' };
+const labels = { '可试用': 'Trial available', '预约演示': 'Book a demo', '内测中': 'Private beta', '即将发布': 'Coming soon', '已上线': 'Available', '规划中': 'Planned' };
 const list = document.querySelector('#products');
 
 function card(product) {

@@ -80,6 +80,9 @@ p,
   font-size: 15px;
   overflow-wrap: anywhere;
 }
+.site-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.site-links a { padding: 12px 0; }
+.site-links a:hover { text-decoration: underline; }
 footer {
   border-top: 1px solid var(--line);
   padding: 26px 0;
@@ -117,7 +120,7 @@ svg {
   gap: 16px;
 }
 .cards {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 .card,
 .panel,

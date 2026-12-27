@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -35,7 +36,10 @@ for path, page in pages.items():
             links.append((path, link))
 
 # Cloudflare publishes only the explicit exceptions in .assetsignore.
-published = {Path(line[1:]) for line in Path(".assetsignore").read_text().splitlines()
+rules = Path(".assetsignore").read_text().splitlines()
+if "*" in rules and "!**/" not in rules and any(path.parent != Path(".") for path in pages):
+    errors.append("Allow directory traversal with !**/ so Workers can publish nested pages")
+published = {Path(line[1:]) for line in rules
              if line.startswith("!") and not line.endswith("/")}
 for path in published:
     if not path.is_file():
@@ -50,12 +54,28 @@ for path in pages:
 
 products = json.loads(Path("products.json").read_text())
 for product in products:
-    if not all(locale.get(key) for locale in (product, product["en"]) for key in ("name", "description")) or product["status"] not in ("内测中", "即将发布", "规划中", "已上线"):
+    if not all(locale.get(key) for locale in (product, product["en"]) for key in ("name", "description")) or product["status"] not in ("内测中", "即将发布", "规划中", "已上线", "可试用", "预约演示"):
         errors.append(f"Invalid product: {product}")
     if product.get("url") is not None:
         if not product["url"].startswith(("/", "https://")):
             errors.append(f"Invalid product URL: {product['url']}")
         links.append((Path("products.html"), product["url"]))
+
+# Ensure both discovery files cover the same canonical, public pages.
+locations = [node.text for node in ET.parse("sitemap.xml").iterfind(".//{*}loc")]
+references = re.findall(r"\]\(([^)]+)\)", Path("llms.txt").read_text())
+for name, urls in (("sitemap.xml", locations), ("llms.txt", references)):
+    links.extend((Path(name), url) for url in urls)
+if len(locations) != len(set(locations)):
+    errors.append("Duplicate sitemap URL")
+expected = {
+    f"{origin}/{path.as_posix().removesuffix('index.html') if path.name == 'index.html' else path.with_suffix('').as_posix()}"
+    for path in pages if path.name != "404.html"
+}
+if set(locations) != expected:
+    errors.append(f"Sitemap differs from public routes: {set(locations) ^ expected}")
+if expected - set(references):
+    errors.append(f"Missing from llms.txt: {expected - set(references)}")
 
 for path, link in links:
     url = urlsplit(urljoin(f"{origin}/{path}", link))
