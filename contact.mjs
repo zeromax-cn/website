@@ -11,13 +11,6 @@ document.addEventListener("languagechange", () => {
   if (submit.disabled) submit.textContent = chinese() ? "提交中…" : "Sending…";
 });
 
-if (dialog.showModal) {
-  document.querySelector("#open-contact").addEventListener("click", event => {
-    event.preventDefault();
-    dialog.showModal();
-  });
-}
-dialog.querySelector(".close").addEventListener("click", () => dialog.close());
 form.addEventListener("input", () => { status.textContent = ""; });
 
 form.addEventListener("submit", async event => {

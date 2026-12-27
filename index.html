@@ -47,7 +47,6 @@
     }
   </script>
 
-  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <style>
@@ -171,8 +170,18 @@
     #contact [role="status"]:empty { margin-top: 20px; }
     #contact [role="status"]:not(:empty) { margin-bottom: 14px; }
     #contact .trap { position: absolute; left: -10000px; }
+    #language {
+      padding: 0 6px;
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      font: 500 13px/1 system-ui, sans-serif;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    #language:hover, #language strong { color: var(--fg); }
+    #language[hidden] { display: inline-block; visibility: hidden; }
   </style>
-  <link rel="stylesheet" href="/language.css">
   <script type="module" src="/language.js"></script>
 </head>
 <body>
@@ -277,9 +286,10 @@
     const rings = document.getElementById('rings');
     for (let i = 0; i < 100; i++) {
       const t = i / 99;
+      const wave = Math.sin(t * Math.PI);
       const ring = document.createElementNS(rings.namespaceURI, 'ellipse');
-      ring.setAttribute('rx', 78 + 30 * Math.sin(t * Math.PI));
-      ring.setAttribute('ry', 136 - 60 * Math.sin(t * Math.PI));
+      ring.setAttribute('rx', 78 + 30 * wave);
+      ring.setAttribute('ry', 136 - 60 * wave);
       ring.setAttribute('transform', 'translate(' + (310 * t - 155) + ' 0) rotate(' + (t * 180) + ')');
       ring.setAttribute('opacity', 0.34 + 0.55 * Math.cos(t * Math.PI) ** 2);
       rings.appendChild(ring);
@@ -294,10 +304,29 @@
       <label><span data-en="Project details">需求简述</span><textarea name="message" required maxlength="2000" rows="4" placeholder="你希望我们帮你解决什么问题？"></textarea></label>
       <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <p role="status"></p>
-      <button class="send" type="submit" data-en="Send inquiry">提交需求</button>
+      <button class="send" disabled type="submit" data-en="Send inquiry">提交需求</button>
     </form>
     <p><span data-en="Or email us at">也可以直接写信至</span> <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a></p>
   </dialog>
-  <script type="module" src="/contact.mjs"></script>
+  <script type="module">
+    const dialog = document.querySelector('#contact');
+    const submit = dialog.querySelector('.send');
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    if (dialog.showModal) {
+      document.querySelector('#open-contact').addEventListener('click', async event => {
+        event.preventDefault();
+        dialog.showModal();
+        if (dialog.dataset.ready) return;
+        try {
+          await import('/contact.mjs');
+          submit.disabled = false;
+          dialog.dataset.ready = "true";
+        } catch {
+          dialog.querySelector('[role="status"]').textContent =
+            document.documentElement.lang === 'zh-CN' ? '加载失败，请使用下方邮箱。' : 'Unable to load. Please email us below.';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
