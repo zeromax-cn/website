@@ -1,9 +1,42 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://zeromax.cn/</loc>
   </url>
-  <url><loc>https://zeromax.cn/products</loc></url>
-  <url><loc>https://zeromax.cn/privacy</loc></url>
-  <url><loc>https://zeromax.cn/terms</loc></url>
+  <url>
+    <loc>https://zeromax.cn/changelog/</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/p/costdoc/</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/p/studio/</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/privacy</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/products</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/security/</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/terms</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/tools/</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/tools/cost/</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/tools/image-compress/</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/tools/json/</loc>
+  </url>
+  <url>
+    <loc>https://zeromax.cn/tools/watermark/</loc>
+  </url>
 </urlset>

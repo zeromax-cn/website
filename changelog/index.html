@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新日志 — ZeroMax</title>
+  <meta name="description" content="查看 ZeroMax 官网、造价 Costdoc 和匠影 Studio 的最新变化。">
+  <link rel="canonical" href="https://zeromax.cn/changelog/">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/language.css">
+  <style>
+    @media (prefers-color-scheme: light) {
+      :root {
+        color-scheme: light;
+        --bg: #fafafa;
+        --fg: #161618;
+        --muted: #56565e;
+        --border: #dadade;
+        --border-hover: #85858a;
+        --accent: #086749;
+      }
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 24px 0 36px; }
+    nav a { scroll-margin-top: 340px; padding: 6px 12px; border-radius: 24px; text-decoration: none; font-size: 14px; color: var(--muted); }
+    nav a:hover { background: var(--border); }
+    nav a[aria-current] { color: var(--bg); background: var(--fg); }
+    ol { list-style: none; padding-left: 6px; }
+    li { position: relative; padding: 0 0 32px 26px; border-left: 1px solid var(--border); }
+    li:last-child { border-color: transparent; padding-bottom: 0; }
+    li::before {
+      content: ""; position: absolute; top: 9px; left: -5px;
+      width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    time { font: 13px ui-monospace, monospace; color: var(--muted); margin-right: 14px; }
+    .page h2 { margin: 8px 0 4px; line-height: 1.5; }
+    li p { font-size: 15px; }
+    @media (max-width: 400px) {
+      nav a { padding-inline: 8px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="">ZeroMax</a>
+    <button hidden type="button" id="language">中 / EN</button>
+  </header>
+  <main class="page">
+    <h1 data-en="Changelog">更新日志</h1>
+    <p class="intro" data-en="Follow changes to the ZeroMax website, Costdoc and Studio.">查看 ZeroMax 官网、造价 Costdoc 和匠影 Studio 的最新变化。</p>
+    <nav aria-label="产品筛选 / Filter by product">
+      <a id="all" href="#all" aria-current="true">All</a>
+      <a id="website" href="#website">Website</a>
+      <a id="costdoc" href="#costdoc">Costdoc</a>
+      <a id="studio" href="#studio">Studio</a>
+    </nav>
+    <div aria-live="polite">
+      <p hidden id="message" data-en="Loading…">正在加载…</p>
+      <ol></ol>
+    </div>
+    <noscript><a href="/changelog/entries.json">查看更新数据 / Read updates (JSON)</a></noscript>
+  </main>
+  <footer>
+    <span>© 2026 ZeroMax</span>
+    <div class="links">
+      <a href="/products" data-en="Products">产品</a>
+      <a href="/privacy" data-en="Privacy">隐私政策</a>
+      <a href="/terms" data-en="Terms">服务条款</a>
+      <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
+    </div>
+  </footer>
+  <script type="module">
+    import { chinese } from '/language.js';
+
+    const filters = [...document.querySelectorAll('nav a')];
+    const list = document.querySelector('ol');
+    const message = document.querySelector('#message');
+    let entries;
+
+    function render() {
+      const active = filters.find(link => link.hash === location.hash) || filters[0];
+      for (const link of filters) {
+        if (link === active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+      if (!entries) {
+        message.hidden = false;
+        message.textContent = chinese() ? '加载失败，请刷新重试。' : 'Could not load updates. Please reload.';
+        return;
+      }
+
+      list.replaceChildren();
+      for (const entry of entries) {
+        if (active !== filters[0] && entry.product !== active.textContent) continue;
+        const copy = chinese() ? entry : entry.en;
+        const item = document.createElement('li');
+        const date = document.createElement('time');
+        date.dateTime = date.textContent = entry.date;
+        const tag = document.createElement('span');
+        tag.className = 'status beta';
+        tag.textContent = entry.product;
+        const title = document.createElement('h2');
+        title.textContent = copy.title;
+        const summary = document.createElement('p');
+        summary.textContent = copy.summary;
+        item.append(date, tag, title, summary);
+        list.append(item);
+      }
+      message.hidden = list.childElementCount > 0;
+      message.textContent = chinese() ? '暂无更新。' : 'No updates yet.';
+    }
+
+    try {
+      const response = await fetch('/changelog/entries.json');
+      if (!response.ok) throw new Error(response.status);
+      entries = (await response.json()).sort((a, b) => b.date.localeCompare(a.date));
+    } catch (error) {
+      console.error(error);
+    }
+    render();
+    window.addEventListener('hashchange', render);
+    document.addEventListener('languagechange', render);
+  </script>
+</body>
+</html>
