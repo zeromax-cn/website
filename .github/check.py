@@ -56,7 +56,8 @@ def check_metadata(path, page):
     require(meta("og:locale") == ("en_US" if page.get("lang") == "en" else "zh_CN"), "og:locale")
     meta("og:image:alt")
     require(meta("og:url") == url, "og:url")
-    require(meta("og:type") == "website", "og:type")
+    guide = route.startswith("/guides/") and route != "/guides/"
+    require(meta("og:type") == ("article" if guide else "website"), "og:type")
     require(meta("twitter:card") == "summary", "twitter:card")
     title = head.findtext("title", "").strip()
     description = meta("description")
@@ -70,6 +71,10 @@ def check_metadata(path, page):
         types = {"Organization", "WebSite"}
     elif route == "/offline-trust/":
         types = {"TechArticle", "FAQPage"}
+    elif guide:
+        types = {"Article", "FAQPage"}
+        require(page.find(".//details") is not None, "guide FAQ")
+        require(pages[Path("guides/index.html")].find(f".//a[@href='{route}']") is not None, "guide index link")
     elif route.startswith("/solutions/"):
         types.add("FAQPage")
     elif route in desktop_routes:
@@ -107,6 +112,10 @@ def check_metadata(path, page):
             require(data.get("mainEntity") == expected and all(q and a for q, a in visible), "visible FAQ")
         else:
             require(data.get("description") == description, "JSON-LD description")
+        if kind == "Article":
+            require(data.get("headline") == page.findtext(".//h1") and data.get("headline"), "headline")
+            require(data.get("image") == origin + "/share.png", "article image")
+            require(data.get("mainEntityOfPage") == url, "mainEntityOfPage")
         if kind in ("SoftwareApplication", "WebApplication"):
             require(data.get("applicationCategory") == web_routes.get(route, "BusinessApplication"), "applicationCategory")
             features = data.get("featureList", [])

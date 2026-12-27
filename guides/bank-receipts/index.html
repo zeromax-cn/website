@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>银行电子回单 PDF 批量切分与自动重命名指南 · ZeroMax</title>
+  <meta name="description" content="一页多联的银行回单怎么拆？用本地 OCR 提取金额和交易对手，按收付方向批量命名，处理同名文件、跨页回单和月底对账差异。">
+  <link rel="canonical" href="https://zeromax.cn/guides/bank-receipts/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="ZeroMax">
+  <meta property="og:url" content="https://zeromax.cn/guides/bank-receipts/">
+  <meta property="og:title" content="银行电子回单 PDF 批量切分与自动重命名指南 · ZeroMax">
+  <meta property="og:description" content="一页多联的银行回单怎么拆？用本地 OCR 提取金额和交易对手，按收付方向批量命名，处理同名文件、跨页回单和月底对账差异。">
+  <meta property="og:image" content="https://zeromax.cn/share.png">
+  <meta property="og:image:alt" content="ZeroMax 标志">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="银行电子回单 PDF 批量切分与自动重命名指南 · ZeroMax">
+  <meta name="twitter:description" content="一页多联的银行回单怎么拆？用本地 OCR 提取金额和交易对手，按收付方向批量命名，处理同名文件、跨页回单和月底对账差异。">
+  <meta name="twitter:image" content="https://zeromax.cn/share.png">
+  <meta name="twitter:image:alt" content="ZeroMax 标志">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/guides/bank-receipts/",
+  "@type": "Article",
+  "name": "银行电子回单 PDF 批量切分与自动重命名指南",
+  "description": "一页多联的银行回单怎么拆？用本地 OCR 提取金额和交易对手，按收付方向批量命名，处理同名文件、跨页回单和月底对账差异。",
+  "inLanguage": "zh-CN",
+  "headline": "银行电子回单 PDF 批量切分与自动重命名指南",
+  "image": "https://zeromax.cn/share.png",
+  "mainEntityOfPage": "https://zeromax.cn/guides/bank-receipts/",
+  "author": {
+    "@type": "Organization",
+    "name": "ZeroMax",
+    "url": "https://zeromax.cn/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/guides/bank-receipts/",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "扫描回单识别不出对手方怎么办？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先在本地校正旋转方向，查看户名是否被印章遮住。仍看不清就按页码暂存为待核，回到银行原始记录确认后再改名。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "同一天给同一供应商付了两笔相同金额，可以删一张吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "先比对完整流水号和账户，再查付款审批记录。两笔独立付款应分别归档，不能仅凭金额和户名去重。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "切分后还能验证原 PDF 的电子签名吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "切分会改变文档内容。验签应使用银行提供的完整原件，按银行指定方式核验，保留原文件与各联的对应关系。"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/solutions/style.css">
+</head>
+<body>
+  <header><strong><a href="/">ZeroMax</a></strong><a href="/guides/">实操指南</a></header>
+  <main>
+    <h1>银行电子回单 PDF 批量切分与自动重命名指南</h1>
+    <p>月底要给每张凭证附回单，网银却只导出一个 PDF。前九页每页三联，最后一页只有一联。按页拆会把三笔款绑在一起，按固定高度切又会多出两张空白。先数原件上的交易，再决定怎么切。</p>
+    <section>
+      <h2>先拿三页试切，判断一联在哪里结束</h2>
+      <p>保留网银原件，在本机非同步目录复制一份。挑首页、信息最密的一页和尾页，记下每页的回单编号、金额和联数。放大检查每联的标题、交易流水和电子印章，尤其留意长摘要把底边往下挤的情况。</p>
+      <ol>
+        <li><strong>分版式</strong><p>按银行、账户和导出模板分组。能选中文字的 PDF 先核对文本顺序，图片页再用本地 OCR 识别。</p></li>
+        <li><strong>检查切口</strong><p>用 <a href="/p/receipt/">Receipt 切分同页多联</a>。逐联对照首尾两行，确认上一联印章完整，下一联户名没有被带入。</p></li>
+        <li><strong>留下来源</strong><p>在明细表加上原文件、页码和联次。若同一笔附言跨页，先把相关页放在一起复核，别把续页算成新交易。</p></li>
+      </ol>
+    </section>
+    <section>
+      <h2>按金额和对手方生成文件名，先识别本方账户</h2>
+      <p>手工复制最容易把“收款人”一列全当作对手方。以本方账户为准，付款时取收款户名，收款时取付款户名。公司内部划转两边都是本方账户时，单列为内部往来，避免误算客户回款。</p>
+      <p>把日期、方向、币种、金额、对手方简称和流水标识依次拼接。金额去掉千位分隔符，人民币保留两位小数。先确认识别结果中的小数点，再批量应用命名规则。共享目录可用客户编号代替全称。</p>
+      <p class="sample">示例文件名　20260508_付_CNY1280.00_供应商甲_0042.pdf</p>
+      <p>如果软件模板缺少某个字段，可在本地表格中按上述顺序拼出目标名，与切分文件逐行配对后交给本机批量改名工具。预览时筛出空字段、路径分隔符和重名项。流水尾号碰撞时追加页码与联次，禁止覆盖已有文件。</p>
+    </section>
+    <section>
+      <h2>用笔数和收付小计验收</h2>
+      <p>假设两笔付款各 1,280 元，另有收款 600 元。应得到三条交易、付款 2,560 元、收款 600 元。只看净流出 1,960 元，无法发现一收一付同额漏记。按账户、币种和交易日分别与相同范围的网银流水核对。</p>
+      <p>笔数少了先查同名覆盖和漏切，多了先查重复下载或空白联。笔数对、金额错时，按流水逐笔回看原页，检查是否误读余额、手续费或大小写金额。保留原件和改名前后对照表，切分副本用于检索。</p>
+    </section>
+    <h2>常见问题</h2>
+    <details>
+      <summary>扫描回单识别不出对手方怎么办？</summary>
+      <p>先在本地校正旋转方向，查看户名是否被印章遮住。仍看不清就按页码暂存为待核，回到银行原始记录确认后再改名。</p>
+    </details>
+    <details>
+      <summary>同一天给同一供应商付了两笔相同金额，可以删一张吗？</summary>
+      <p>先比对完整流水号和账户，再查付款审批记录。两笔独立付款应分别归档，不能仅凭金额和户名去重。</p>
+    </details>
+    <details>
+      <summary>切分后还能验证原 PDF 的电子签名吗？</summary>
+      <p>切分会改变文档内容。验签应使用银行提供的完整原件，按银行指定方式核验，保留原文件与各联的对应关系。</p>
+    </details>
+  </main>
+  <footer><a href="/">© ZeroMax</a><a href="/guides/">实操指南</a><a href="/#solutions">行业方案</a><a href="/privacy">隐私政策</a></footer>
+</body>
+</html>

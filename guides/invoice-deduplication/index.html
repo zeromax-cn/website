@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>代理记账与企业报销：数电发票 XML/PDF 离线查重与汇总 · ZeroMax</title>
+  <meta name="description" content="同一张数电发票收到 XML 和 PDF 如何避免重复报销？按购方分账、按票号跨月查重，用红字发票和分摊示例核对价税合计。">
+  <link rel="canonical" href="https://zeromax.cn/guides/invoice-deduplication/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="ZeroMax">
+  <meta property="og:url" content="https://zeromax.cn/guides/invoice-deduplication/">
+  <meta property="og:title" content="代理记账与企业报销：数电发票 XML/PDF 离线查重与汇总 · ZeroMax">
+  <meta property="og:description" content="同一张数电发票收到 XML 和 PDF 如何避免重复报销？按购方分账、按票号跨月查重，用红字发票和分摊示例核对价税合计。">
+  <meta property="og:image" content="https://zeromax.cn/share.png">
+  <meta property="og:image:alt" content="ZeroMax 标志">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="代理记账与企业报销：数电发票 XML/PDF 离线查重与汇总 · ZeroMax">
+  <meta name="twitter:description" content="同一张数电发票收到 XML 和 PDF 如何避免重复报销？按购方分账、按票号跨月查重，用红字发票和分摊示例核对价税合计。">
+  <meta name="twitter:image" content="https://zeromax.cn/share.png">
+  <meta name="twitter:image:alt" content="ZeroMax 标志">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/guides/invoice-deduplication/",
+  "@type": "Article",
+  "name": "代理记账与企业报销：数电发票 XML/PDF 离线查重与汇总",
+  "description": "同一张数电发票收到 XML 和 PDF 如何避免重复报销？按购方分账、按票号跨月查重，用红字发票和分摊示例核对价税合计。",
+  "inLanguage": "zh-CN",
+  "headline": "代理记账与企业报销：数电发票 XML/PDF 离线查重与汇总",
+  "image": "https://zeromax.cn/share.png",
+  "mainEntityOfPage": "https://zeromax.cn/guides/invoice-deduplication/",
+  "author": {
+    "@type": "Organization",
+    "name": "ZeroMax",
+    "url": "https://zeromax.cn/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": "https://zeromax.cn/guides/invoice-deduplication/",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "一张票分两个项目报销，怎么避免重复统计？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "发票主表保留一行，在分摊表按项目分别记录金额和原票号码。例如 848 元分为 500 元和 348 元，项目合计应与可分摊金额相符，汇总时只取一个层级。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "离线查重能确认发票真伪和当前状态吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "离线查重只能在已导入的数据中发现疑点。查验真伪、红冲状态或判断能否抵扣，应按单位授权流程使用官方渠道并由财务确认。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "只有 PDF 没有 XML，能否先登记？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以先按票面登记，标记资料状态和来源。补收 XML 时匹配已有号码并核对字段，归档材料是否齐全按单位制度复核。"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/solutions/style.css">
+</head>
+<body>
+  <header><strong><a href="/">ZeroMax</a></strong><a href="/guides/">实操指南</a></header>
+  <main>
+    <h1>代理记账与企业报销：数电发票 XML/PDF 离线查重与汇总</h1>
+    <p>员工在报销系统交了 PDF，月底又把邮箱里的 XML 发给代账会计。两份文件名字、大小都不同，却可能对应同一张票。把文件夹里的金额直接相加，费用就多记了一次。查重前要把文件、发票和报销记录分开。</p>
+    <section>
+      <h2>建一张能追溯到原件的本地台账</h2>
+      <p>为每个委托单位建立独立的受限目录和台账。先核对购方名称与纳税人识别号，抬头不符的文件放入待确认区。跨客户混用一个工作簿，即使按筛选条件导出，也可能把隐藏行带给另一家客户。</p>
+      <ol>
+        <li><strong>登记来源</strong><p>记录接收日期、交单人、报销单号及原文件路径。XML 与 PDF 分别保存，给同一张票的不同文件建立关联。</p></li>
+        <li><strong>提取票面字段</strong><p>用本地解析器读取 XML 的发票号码、开票日期、购销双方及价税合计。PDF 可用 <a href="/p/tickets/">Tickets 批量识别并查重</a>，结果按同一列名对齐。</p></li>
+        <li><strong>保留完整号码</strong><p>导入表格前把号码列设为文本。数电发票的 20 位号码若按数值打开，末位可能已失真，须从原件重新导入。</p></li>
+      </ol>
+    </section>
+    <section>
+      <h2>先匹配同票文件，再查历史报销</h2>
+      <p>在同一购方账套内，按票种和完整数电发票号码分组。其他带发票代码的票种应同时保留代码。遇到缺号或识别模糊的票，按销方、日期、金额缩小查找范围，回看原票确认，避免把两张同额车票合并。</p>
+      <p>一组内 XML 和 PDF 的销方、开票日、金额、税额均一致时，在发票主表只记一行，来源表保留两条。若两份金额不同，先检查是否误取了明细行金额或不含税金额，差异未解前暂停汇总。</p>
+      <p>再用主表号码匹配上月及更早的报销台账。把已支付、审批中、退回重提分别标记，查到旧单时调出审批记录。退回后重新上传的附件可以关联原单，已支付又申报的交给财务复核。</p>
+    </section>
+    <section>
+      <h2>算例：三份文件、两张票，最终汇总多少？</h2>
+      <p>一张蓝字票的不含税金额为 1,000 元，税额 60 元，同时收到 XML 和 PDF。另收到关联的部分红字票，票面价税合计为 −212 元。假设两票均已核实且属于同一汇总期间，按票面符号求和。</p>
+      <p class="sample">价税合计　1,060 − 212 ＝ 848 元</p>
+      <p>蓝字票只计一次，红字票另起一行，保留原票关联。若导入值已经带负号，别再乘一次负一。需要复算单一税率下的含税金额时，可用<a href="/tools/invoice-tax/">免费价税分离工具</a>，多税率发票按票面明细逐项核对。</p>
+    </section>
+    <h2>常见问题</h2>
+    <details>
+      <summary>一张票分两个项目报销，怎么避免重复统计？</summary>
+      <p>发票主表保留一行，在分摊表按项目分别记录金额和原票号码。例如 848 元分为 500 元和 348 元，项目合计应与可分摊金额相符，汇总时只取一个层级。</p>
+    </details>
+    <details>
+      <summary>离线查重能确认发票真伪和当前状态吗？</summary>
+      <p>离线查重只能在已导入的数据中发现疑点。查验真伪、红冲状态或判断能否抵扣，应按单位授权流程使用官方渠道并由财务确认。</p>
+    </details>
+    <details>
+      <summary>只有 PDF 没有 XML，能否先登记？</summary>
+      <p>可以先按票面登记，标记资料状态和来源。补收 XML 时匹配已有号码并核对字段，归档材料是否齐全按单位制度复核。</p>
+    </details>
+  </main>
+  <footer><a href="/">© ZeroMax</a><a href="/guides/">实操指南</a><a href="/#solutions">行业方案</a><a href="/privacy">隐私政策</a></footer>
+</body>
+</html>
