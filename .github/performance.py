@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit
 import html5lib
 import tinycss2
 from playwright.sync_api import sync_playwright
+from tool_checks import check_tools
 
 origin = "https://zeromax.cn"
 errors = []
@@ -102,6 +103,11 @@ with sync_playwright() as playwright:
         page.click("#open-contact")
         page.wait_for_selector("dialog[open] .send:enabled", timeout=5000)
         page.close()
+    page = browser.new_page(locale="zh-CN")
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.route("**/*", serve)
+    check_tools(page, origin)
+    page.close()
     browser.close()
 
 if errors:

@@ -103,6 +103,16 @@ function processJson(action) {
     return;
   }
   const tokens = tokenize(source);
+  // Bound indentation growth and recursive DOM construction before rendering.
+  let depth = 0;
+  for (const token of tokens) {
+    if (token === "[" || token === "{") depth++;
+    if (token === "]" || token === "}") depth--;
+    if (depth > 128) {
+      info.textContent = "JSON 有效，但嵌套超过 128 层，无法完整显示";
+      return;
+    }
+  }
   info.textContent = "JSON 有效 · 点击字段复制路径";
   try {
     if (action === "pretty") input.value = pretty(tokens);

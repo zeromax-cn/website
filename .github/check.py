@@ -20,7 +20,14 @@ links = []
 
 
 desktop_routes = {f"/p/{slug}/" for slug in ("costdoc", "tickets", "receipt", "auditdesk", "hirelens")}
-web_routes = {f"/tools/{slug}/" for slug in ("cost", "invoice-tax", "resume-redact")}
+web_routes = {
+    "/tools/cost/": "BusinessApplication",
+    "/tools/invoice-tax/": "BusinessApplication",
+    "/tools/resume-redact/": "BusinessApplication",
+    "/tools/json/": "DeveloperApplication",
+    "/tools/image-compress/": "MultimediaApplication",
+    "/tools/watermark/": "MultimediaApplication",
+}
 
 
 def reject_constant(value):
@@ -45,6 +52,9 @@ def check_metadata(path, page):
         return tags[0].get("content") if tags else None
 
     require([link.get("href") for link in head.findall("link[@rel='canonical']")] == [url], "canonical")
+    require(meta("og:site_name") == "ZeroMax", "og:site_name")
+    require(meta("og:locale") == ("en_US" if page.get("lang") == "en" else "zh_CN"), "og:locale")
+    meta("og:image:alt")
     require(meta("og:url") == url, "og:url")
     require(meta("og:type") == "website", "og:type")
     require(meta("twitter:card") == "summary", "twitter:card")
@@ -98,7 +108,7 @@ def check_metadata(path, page):
         else:
             require(data.get("description") == description, "JSON-LD description")
         if kind in ("SoftwareApplication", "WebApplication"):
-            require(data.get("applicationCategory") == "BusinessApplication", "applicationCategory")
+            require(data.get("applicationCategory") == web_routes.get(route, "BusinessApplication"), "applicationCategory")
             features = data.get("featureList", [])
             if kind == "SoftwareApplication":
                 require(set(data.get("operatingSystem", [])) == {"macOS", "Windows"}, "operatingSystem")
@@ -117,11 +127,27 @@ rows = [row for row in trust.iter("tr") if row.find("th/a[@href='/p/receipt/']")
 if len(rows) != 1 or rows[0].findtext("td[last()]", "").strip() != receipt_peak_mib:
     errors.append(f"offline-trust: expected Receipt peak memory of {receipt_peak_mib} MiB")
 
-finance = pages[Path("solutions/finance-reconciliation/index.html")]
-samples = [" ".join("".join(p.itertext()).split()) for p in finance.findall(".//p[@class='sample']")]
-receipt = [sample for sample in samples if sample.startswith("Receipt ")]
-if len(receipt) != 1 or not receipt[0].endswith(f"峰值内存 {receipt_peak_mib} MiB"):
-    errors.append(f"finance-reconciliation: expected Receipt peak memory of {receipt_peak_mib} MiB")
+# Each industry page must quote the corresponding offline evaluation row.
+industries = {
+    "finance-reconciliation": ["tickets", "receipt"],
+    "audit-compliance": ["auditdesk"],
+    "hr-privacy-screening": ["hirelens"],
+    "cost-engineering": ["costdoc"],
+}
+for industry, slugs in industries.items():
+    solution = pages[Path(f"solutions/{industry}/index.html")]
+    samples = [" ".join("".join(p.itertext()).split()) for p in solution.findall(".//p[@class='sample']")]
+    expected_samples = []
+    for slug in slugs:
+        rows = trust.findall(f".//th/a[@href='/p/{slug}/']/../..")
+        if len(rows) != 1 or len(rows[0].findall("td")) != 3:
+            errors.append(f"offline-trust: invalid benchmark row for {slug}")
+            continue
+        name = rows[0].findtext("th/a")
+        count, average, peak = [cell.text.strip() for cell in rows[0].findall("td")]
+        expected_samples.append(f"{name} · {count} 份样本 · 平均 {average} ms/份 · 峰值内存 {peak} MiB")
+    if sorted(samples) != sorted(expected_samples):
+        errors.append(f"{industry}: benchmark mismatch, expected {expected_samples}")
 
 
 for path, page in pages.items():
