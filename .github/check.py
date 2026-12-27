@@ -70,6 +70,19 @@ for release in json.loads(manifest.read_text()):
     for package in release.get("artifacts", release.get("downloads", [])):
         links.append((manifest, package["url"]))
 
+# Download cards are also the fragment targets for desktop landing pages.
+catalog = pages[Path("downloads/index.html")].find(".//div[@id='catalog']")
+for card in catalog.findall("article"):
+    slug = card.get("id")
+    route = f"/p/{slug}/"
+    if card.find(f".//a[@class='details'][@href='{route}']") is None:
+        errors.append(f"Missing details link for {slug}")
+    if pages[Path("index.html")].find(f".//a[@href='{route}']") is None:
+        errors.append(f"Missing homepage link for {slug}")
+    landing = pages.get(Path(f"p/{slug}/index.html"))
+    if slug != "costdoc" and (landing is None or landing.find(f".//a[@href='/downloads/#{slug}']") is None):
+        errors.append(f"Missing download link for {slug}")
+
 # Ensure both discovery files cover the same canonical, public pages.
 locations = [node.text for node in ET.parse("sitemap.xml").iterfind(".//{*}loc")]
 references = re.findall(r"\]\(([^)]+)\)", Path("llms.txt").read_text())

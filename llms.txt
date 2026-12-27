@@ -6,6 +6,11 @@
 
 ## 核心产品
 
+- [发票整理 · Tickets](https://zeromax.cn/p/tickets/)：批量识别电子发票，查重并按项目整理报销台账。
+- [回单切分 · Receipt](https://zeromax.cn/p/receipt/)：切分银行回单 PDF，用 OCR 识别交易明细并汇总。
+- [审计工作台 · AuditDesk](https://zeromax.cn/p/auditdesk/)：整理工程与内审材料，匹配制度条款并编制复核底稿。
+- [简历筛选 · HireLens](https://zeromax.cn/p/hirelens/)：在本地解析简历、脱敏并按岗位要求评分，生成面试提纲。
+
 - [桌面软件下载中心](https://zeromax.cn/downloads/)：查看平台版本、SHA256 校验及安装放行指南。
 
 - [造价 Costdoc](https://zeromax.cn/p/costdoc/)：面向工程造价人员，在本地整理项目资料并生成造价报告。

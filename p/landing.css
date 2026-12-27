@@ -128,3 +128,12 @@ figcaption { position: absolute; bottom: 4%; left: 5%; font-size: 12px; color: #
   .desk { padding-bottom: 16%; }
   figcaption { bottom: 2%; }
 }
+
+.desktop header { flex-wrap: wrap; }
+.desktop nav { gap: clamp(10px, 2vw, 24px); }
+.desktop h1, .desktop article { overflow-wrap: anywhere; }
+.desktop .line { gap: 8px; }
+.desktop #privacy a { display: inline-block; margin-top: 16px; }
+@media (max-width: 400px) {
+  .desktop nav a { display: none; }
+}

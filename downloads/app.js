@@ -31,10 +31,12 @@ const symbols = {
   hirelens: 'M15 10a5 5 0 1 1-10 0 5 5 0 1 1 10 0Zm-1 4 6 6M8 10h4m-2-2v4',
 };
 
-function card(product) {
+function renderCard(product) {
   const file = product.artifacts.find(item => item.platform === selected.value);
   const name = text(product.name, product.english);
-  const box = element('article', '', product.id);
+  const box = catalog.querySelector('#' + product.id);
+  const details = box.querySelector('.details');
+  box.replaceChildren();
   const title = element('div', '', 'title');
   const icon = element('span', '', 'icon');
   icon.setAttribute('aria-hidden', 'true');
@@ -64,9 +66,10 @@ function card(product) {
     actions.append(link('mailto:hi@zeromax.cn?subject=' + encodeURIComponent(subject),
       text('预约试用', 'Request trial'), 'btn'));
   }
-  if (product.id === 'costdoc') actions.append(link('/p/costdoc/', text('了解 Costdoc', 'About Costdoc')));
+  details.textContent = text('查看详情', 'View details');
+  details.setAttribute('aria-label', name + ' · ' + details.textContent);
+  actions.append(details);
   box.append(actions);
-  return box;
 }
 
 function render() {
@@ -75,7 +78,7 @@ function render() {
     return;
   }
   notice.textContent = products ? '' : text('无法读取版本信息，请刷新或通过邮件咨询。', 'Releases unavailable. Refresh or contact us by email.');
-  catalog.replaceChildren(...(products || normalize([])).map(card));
+  (products || normalize([])).forEach(renderCard);
 }
 
 for (const button of buttons) {
@@ -113,3 +116,8 @@ try {
   products = normalize(await response.json());
 } catch { products = null; }
 render();
+// The release request can finish after the browser’s initial fragment scroll.
+if (location.hash) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (catalog.contains(target)) target.scrollIntoView();
+}

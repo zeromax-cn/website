@@ -21,7 +21,9 @@ function apply(zh) {
   button.innerHTML = zh ? '<strong>中</strong> / EN' : '中 / <strong>EN</strong>';
   button.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
 
-  if (document.querySelector('.hero')) {
+  if (document.querySelector('title[data-en]')) {
+    description.content = document.querySelector('.intro').textContent;
+  } else if (document.querySelector('.hero')) {
     document.title = zh ? 'ZeroMax — 从零开始，做到极致' : 'ZeroMax — From Zero to Max';
     description.content = zh ? document.querySelector('.hero p').textContent : originalDescription;
     document.querySelector('.close').ariaLabel = zh ? '关闭' : 'Close';
