@@ -68,7 +68,7 @@
     section span { line-height: 32px; }
     h2 { font-size: 21px; line-height: 32px; }
     section a { color: var(--accent); font-weight: 600; }
-    footer { border-top: 1px solid var(--line); }
+    footer { flex-wrap: wrap; border-top: 1px solid var(--line); }
     @media (max-width: 800px) {
       .flows, section { grid-template-columns: 1fr; }
       .flows { margin-bottom: 32px; }
@@ -148,6 +148,12 @@
       </div>
     </section>
   </main>
-  <footer>© ZeroMax <a href="/privacy.html">隐私政策</a></footer>
+  <footer>
+    <a href="/">© ZeroMax</a>
+    <a href="/products">产品</a>
+    <a href="/tools/">免费工具</a>
+    <a href="/changelog/">更新日志</a>
+    <a href="/privacy">隐私政策</a>
+  </footer>
 </body>
 </html>

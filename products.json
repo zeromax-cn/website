@@ -1,5 +1,25 @@
 [
   {
+    "name": "造价 Costdoc",
+    "description": "在本地整理工程资料，生成造价报告。",
+    "status": "可试用",
+    "en": {
+      "name": "Costdoc",
+      "description": "Organize project files locally and generate construction cost reports."
+    },
+    "url": "/p/costdoc/"
+  },
+  {
+    "name": "匠影 Studio",
+    "description": "为铜雕商品换背景、写文案、制作配音视频。",
+    "status": "预约演示",
+    "en": {
+      "name": "Studio",
+      "description": "Change backgrounds, write listings and create narrated videos for bronze sculptures."
+    },
+    "url": "/p/studio/"
+  },
+  {
     "name": "本地 AI 文本助手",
     "description": "在电脑上提取长文要点，把零散笔记整理成提纲。",
     "status": "内测中",

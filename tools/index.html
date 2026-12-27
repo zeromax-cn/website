@@ -7,12 +7,13 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; form-action 'none'; base-uri 'none'">
     <title>本地工具箱 — ZeroMax</title>
+    <link rel="canonical" href="https://zeromax.cn/tools/">
     <link rel="icon" href="logo.svg">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header>
-      <a class="brand" href="index.html"
+      <a class="brand" href="/"
         ><img src="logo.svg" alt="" width="38" height="38">ZeroMax</a
       >
       <span>本地工具箱</span>
@@ -21,7 +22,7 @@
       <section class="hero">
         <div>
           <h1>本地工具箱</h1>
-          <p>图片与数据处理，离线也能用。</p>
+          <p>处理图片、查看 JSON、计算工程造价，离线也能用。</p>
         </div>
         <svg viewBox="0 0 500 210" aria-hidden="true">
           <path d="M5 130 C160 260 260 -100 495 62" />
@@ -61,7 +62,7 @@
         </svg>
       </section>
       <div class="cards">
-        <a class="card" href="watermark/index.html">
+        <a class="card" href="/tools/watermark/">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M3 16h18v4H3z M6 16v-2q0-2 3-2h1V9a4 4 0 1 1 4 0v3h1q3 0 3 2v2 M5 23h14"
@@ -71,7 +72,7 @@
           <h2>图片加水印</h2>
           <p>为证件、合同或设计稿平铺文字水印，实时预览并导出图片。</p>
         </a>
-        <a class="card" href="json/index.html">
+        <a class="card" href="/tools/json/">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M9 3Q5 3 5 7v2q0 3-3 3 3 0 3 3v2q0 4 4 4M15 3q4 0 4 4v2q0 3 3 3-3 0-3 3v2q0 4-4 4"
@@ -81,7 +82,7 @@
           <h2>JSON 查看器</h2>
           <p>校验、格式化或压缩 JSON，展开数据结构并复制字段路径。</p>
         </a>
-        <a class="card" href="image-compress/index.html">
+        <a class="card" href="/tools/image-compress/">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M3 4h18v16H3z M3 17l6-6 5 5 3-3 4 4 M16 8a1.5 1.5 0 1 0 0 .01"
@@ -91,8 +92,24 @@
           <h2>图片批量压缩</h2>
           <p>转换 PNG、JPEG 与 WebP，对比文件大小并打包下载。</p>
         </a>
+        <a class="card" href="/tools/cost/">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2" />
+            <path d="M7 7h10M7 12h4m2 0h4M7 17h4m2 0h4" />
+          </svg>
+          <span aria-hidden="true">↗</span>
+          <h2>工程造价计算器</h2>
+          <p>换算增值税，估算取费与下浮金额，计算合同工期与费用分摊。</p>
+        </a>
       </div>
     </main>
-    <footer>所有处理均在本地浏览器完成，文件不会上传至任何服务器</footer>
+    <footer>
+      所有处理均在本地浏览器完成，文件不会上传至任何服务器
+      <div class="site-links">
+        <a href="/">官网首页</a>
+        <a href="/security/">数据安全</a>
+        <a href="/changelog/">更新日志</a>
+      </div>
+    </footer>
   </body>
 </html>

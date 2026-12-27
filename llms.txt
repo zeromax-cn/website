@@ -6,12 +6,22 @@
 
 ## 核心产品
 
-- [造价 Costdoc](https://zeromax.cn/changelog/#costdoc)：面向工程造价人员，在本地整理项目资料并生成造价报告。
-- [匠影 Studio](https://zeromax.cn/changelog/#studio)：面向铜雕商家，辅助更换商品图背景、撰写平台文案和制作配音视频。
+- [造价 Costdoc](https://zeromax.cn/p/costdoc/)：面向工程造价人员，在本地整理项目资料并生成造价报告。
+- [匠影 Studio](https://zeromax.cn/p/studio/)：面向铜雕商家，辅助更换商品图背景、撰写平台文案和制作配音视频。
 - [本地 AI 文本助手](https://zeromax.cn/products)：提取长文要点，将笔记整理成提纲。
 - [桌面文件整理工具](https://zeromax.cn/products)：按规则批量重命名文件，执行前可预览改动。
 
+## 免费工具
+
+- [本地工具箱](https://zeromax.cn/tools/)：在浏览器内处理文件和数据。
+- [工程造价计算器](https://zeromax.cn/tools/cost/)：换算增值税、估算取费和计算工期。
+- [图片水印](https://zeromax.cn/tools/watermark/)：在本地给图片添加水印。
+- [JSON 查看器](https://zeromax.cn/tools/json/)：校验、格式化并查看数据结构。
+- [图片批量压缩](https://zeromax.cn/tools/image-compress/)：转换格式、压缩并打包图片。
+
 ## 官方资料
+
+- [数据安全](https://zeromax.cn/security/)：了解本地处理方式和安全问题报告渠道。
 
 - [工作室首页](https://zeromax.cn/)：工作室定位、技术方向与联系方式。
 - [更新日志](https://zeromax.cn/changelog/)：按日期和产品查看网站及产品资料的变化。
