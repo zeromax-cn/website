@@ -36,7 +36,7 @@ for path, page in pages.items():
 
 # Cloudflare publishes only the explicit exceptions in .assetsignore.
 published = {Path(line[1:]) for line in Path(".assetsignore").read_text().splitlines()
-             if line.startswith("!")}
+             if line.startswith("!") and not line.endswith("/")}
 for path in published:
     if not path.is_file():
         errors.append(f"Missing published asset: {path}")

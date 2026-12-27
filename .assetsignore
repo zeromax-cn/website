@@ -1,5 +1,7 @@
 # Publish only files used by the website.
 *
+# Traverse directories while keeping files opt-in.
+!**/
 !index.html
 !contact.mjs
 !contact-validation.mjs
