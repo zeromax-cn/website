@@ -18,3 +18,13 @@
 !404.html
 !language.css
 !language.js
+!tools/image-compress/app.js
+!tools/image-compress/index.html
+!tools/index.html
+!tools/json/app.js
+!tools/json/index.html
+!tools/logo.svg
+!tools/shared.js
+!tools/style.css
+!tools/watermark/app.js
+!tools/watermark/index.html
