@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>单机版数据安全与离线解析性能 · ZeroMax</title>
+  <meta name="description" content="供企业采购与试用评估参考，说明五款单机软件的本地 SQLite 存储、离线授权、外联审计与临时文件清理，并列出合成测试集的解析耗时和峰值内存。">
+  <link rel="canonical" href="https://zeromax.cn/offline-trust/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="ZeroMax">
+  <meta property="og:url" content="https://zeromax.cn/offline-trust/">
+  <meta property="og:title" content="单机版数据安全与离线解析性能 · ZeroMax">
+  <meta property="og:description" content="供企业采购与试用评估参考，说明五款单机软件的本地 SQLite 存储、离线授权、外联审计与临时文件清理，并列出合成测试集的解析耗时和峰值内存。">
+  <meta property="og:image" content="https://zeromax.cn/share.png">
+  <meta property="og:image:alt" content="ZeroMax 标志">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="单机版数据安全与离线解析性能 · ZeroMax">
+  <meta name="twitter:description" content="供企业采购与试用评估参考，说明五款单机软件的本地 SQLite 存储、离线授权、外联审计与临时文件清理，并列出合成测试集的解析耗时和峰值内存。">
+  <meta name="twitter:image" content="https://zeromax.cn/share.png">
+  <meta name="twitter:image:alt" content="ZeroMax 标志">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "url": "https://zeromax.cn/offline-trust/",
+      "@type": "TechArticle",
+      "name": "单机版数据安全与离线解析性能 · ZeroMax",
+      "headline": "单机版数据安全与离线解析性能",
+      "description": "供企业采购与试用评估参考，说明五款单机软件的本地 SQLite 存储、离线授权、外联审计与临时文件清理，并列出合成测试集的解析耗时和峰值内存。",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@type": "Organization",
+        "name": "ZeroMax"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "url": "https://zeromax.cn/offline-trust/",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "断网后还能使用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。安装并完成单机授权后，断开网络仍可读取本地文件、解析并保存结果。评估前请先将样本复制到本机，避免依赖网络盘。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "数据存在哪里？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "业务记录保存在本机的 SQLite 数据库中。源文件、导出的报告和手动备份可能分布在不同目录。请按组织要求设置访问权限、磁盘加密和备份策略。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "卸载时如何彻底清理数据？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先确认保留期限，备份需要保留的资料。退出软件并卸载后，核对当前版本的数据目录，清理残留数据库、缓存和临时文件。另行检查导出目录、备份和回收站。设备退役时请按组织的数据擦除规范处理。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "是否支持企业采购和试用评估？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。请将产品名称、操作系统、设备数量和离线部署要求发至 hi@zeromax.cn，确认试用版本、授权范围与采购流程。无需提供真实业务文件。"
+          }
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" href="/favicon.svg">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafafa;
+      --ink: #141719;
+      --sub: #535d64;
+      --line: #d9dddf;
+      --accent: #006951;
+      --panel: white;
+      --wash: #edf8f3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #050505;
+        --ink: #f5f5f7;
+        --sub: #adb4ba;
+        --line: #303437;
+        --accent: #75e6bd;
+        --panel: #111214;
+        --wash: #0b1c17;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: auto;
+      width: min(940px, 90%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.8 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    header, footer, .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header, footer { padding: 20px 0; font-size: 14px; }
+    header { border-bottom: 1px solid var(--line); }
+    a { color: inherit; text-underline-offset: 5px; }
+    a:hover, small, h2 span { color: var(--accent); }
+    .brand { font-size: 21px; font-weight: 700; text-decoration: none; letter-spacing: -.04em; }
+    h1, h2, p { margin: 0; }
+    .intro { padding: clamp(44px, 7vw, 88px) 0 36px; }
+    small, h2 span { font: bold 13px monospace; letter-spacing: .12em; }
+    h1 { margin: 14px 0 20px; font-size: clamp(32px, 5vw, 58px); line-height: 1.25; }
+    p, footer { color: var(--sub); }
+    .intro p { font-size: clamp(16px, 2vw, 19px); }
+
+    section { padding: 32px 0; border-top: 1px solid var(--line); }
+    h2 { display: flex; align-items: center; gap: 16px; font-size: 22px; margin-bottom: 16px; }
+    table { margin-top: 18px; width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; background: var(--panel); }
+    th, td { text-align: right; padding: 12px; border-bottom: 1px solid var(--line); }
+    th:first-child { text-align: left; }
+    thead { background: var(--wash); color: var(--accent); }
+    .note { margin-top: 16px; font-size: 15px; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 18px 32px; margin: 0; }
+    dt, summary { font-weight: 600; }
+    dd { margin: 0; color: var(--sub); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 13px 0; }
+    details p { padding-bottom: 16px; }
+    footer { flex-wrap: wrap; }
+    @media (max-width: 580px) {
+      dl { grid-template-columns: 1fr; gap: 4px; }
+      dd { margin-bottom: 12px; }
+      th, td { padding: 10px 2px; font-size: clamp(12px, 3.6vw, 15px); }
+      thead span { display: block; }
+      h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="">ZeroMax</a>
+    <a href="#benchmarks">查看解析数据 ↓</a>
+  </header>
+  <main>
+    <div class="intro">
+      <small>单机版 / 企业评估</small>
+      <h1>数据安全与<wbr>离线解析性能</h1>
+      <p>五款单机软件均在本机解析文件、执行计算，并将业务数据全量写入本地 SQLite 数据库。核心流程断网可用，无后台遥测，也不强制同步到云端。</p>
+    </div>
+    <section id="benchmarks">
+      <h2><span>01</span>离线解析性能参考</h2>
+      <p id="scope">以下数据基于合成测试集离线解析环节，不含 OCR 与完整桌面操作流程。耗时为每份样本的平均值，内存为测试期间的峰值。</p>
+      <table aria-describedby="scope">
+        <thead>
+          <tr>
+            <th scope="col">产品</th>
+            <th scope="col">样本<span>（份）</span></th>
+            <th scope="col">平均耗时<span>（ms）</span></th>
+            <th scope="col">峰值内存<span>（MiB）</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="/p/tickets/">tickets</a></th>
+            <td>2,000</td><td>0.19</td><td>99.10</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/p/hirelens/">HireLens</a></th>
+            <td>500</td><td>0.57</td><td>18.83</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/p/receipt/">receipt</a></th>
+            <td>300</td><td>1.13</td><td>43.70</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/p/auditdesk/">AuditDesk</a></th>
+            <td>10</td><td>35.25</td><td>113.74</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/p/costdoc/">CostDoc</a></th>
+            <td>4</td><td>3,462.40</td><td>124.18</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">各产品处理的文档类型和样本量不同，尤其是 AuditDesk 和 CostDoc 的样本较少，结果不宜横向排名。采购评估时，建议在目标设备上用脱敏样本另测从导入到导出的总耗时。</p>
+    </section>
+    <section>
+      <h2><span>02</span>安全机制与自查方法</h2>
+      <dl>
+        <dt>静态网络外联审计</dt>
+        <dd>静态审计检查代码中的外联调用，未通过检查的变更无法通过发布门禁。试用时可结合防火墙日志，核对启动、解析和导出期间的连接记录。</dd>
+        <dt>本地临时文件清理</dt>
+        <dd>软件在处理结束后清理本次任务生成的临时文件。异常退出后，建议检查本机临时目录是否有残留，尤其是处理敏感文档时。</dd>
+        <dt>独立单机授权校验</dt>
+        <dd>客户端使用本机公钥验证授权签名，无需连接授权服务器。可在断网后重新启动软件，核对授权状态并完成一次样本解析。</dd>
+      </dl>
+    </section>
+    <section>
+      <h2><span>03</span>常见问题</h2>
+      <details>
+        <summary>断网后还能使用吗？</summary>
+        <p>可以。安装并完成单机授权后，断开网络仍可读取本地文件、解析并保存结果。评估前请先将样本复制到本机，避免依赖网络盘。</p>
+      </details>
+      <details>
+        <summary>数据存在哪里？</summary>
+        <p>业务记录保存在本机的 SQLite 数据库中。源文件、导出的报告和手动备份可能分布在不同目录。请按组织要求设置访问权限、磁盘加密和备份策略。</p>
+      </details>
+      <details>
+        <summary>卸载时如何彻底清理数据？</summary>
+        <p>先确认保留期限，备份需要保留的资料。退出软件并卸载后，核对当前版本的数据目录，清理残留数据库、缓存和临时文件。另行检查导出目录、备份和回收站。设备退役时请按组织的数据擦除规范处理。</p>
+      </details>
+      <details>
+        <summary>是否支持企业采购和试用评估？</summary>
+        <p>支持。请将产品名称、操作系统、设备数量和离线部署要求发至 hi@zeromax.cn，确认试用版本、授权范围与采购流程。无需提供真实业务文件。</p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <a href="/">© ZeroMax</a>
+    <a href="/security/">数据安全架构</a>
+    <a href="/downloads/">下载中心</a>
+    <a href="mailto:hi@zeromax.cn">hi@zeromax.cn</a>
+  </footer>
+</body>
+</html>
